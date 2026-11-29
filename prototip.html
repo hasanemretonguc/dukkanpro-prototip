@@ -32,23 +32,23 @@ body{margin:0;background:#0B1120;color:var(--ink);font:15px/1.45 Inter,system-ui
 .tbtn:hover{filter:brightness(1.1)}
 
 /* Workspace */
-.workspace{display:grid;grid-template-columns:1fr 370px;flex:1;min-height:0}
-.stage-wrap{padding:18px 20px 40px;display:flex;flex-direction:column;align-items:center;gap:14px;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#1E293B 0%,#0B1120 70%)}
-.flow-bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:1140px;align-items:center}
-.sp{border:1px solid #334155;background:rgba(30,41,59,.8);color:#CBD5E1;border-radius:999px;padding:5px 11px;font:600 12px Inter,sans-serif;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px}
+.workspace{display:grid;grid-template-columns:1fr 360px;flex:1;min-height:0;height:calc(100vh - 56px)}
+.stage-wrap{padding:10px 16px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#1E293B 0%,#0B1120 70%)}
+.flow-bar{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:1140px;align-items:center}
+.sp{border:1px solid #334155;background:rgba(30,41,59,.8);color:#CBD5E1;border-radius:999px;padding:4px 10px;font:600 11.5px Inter,sans-serif;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px}
 .sp:hover{border-color:#60A5FA;color:#fff}
 .sp.on{background:#fff;color:#101828;border-color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .sp .pdot{width:7px;height:7px;border-radius:50%;background:#F59E0B}
-.pin-banner{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.5);color:#FDE68A;padding:8px 16px;border-radius:12px;font-size:13.5px;font-weight:600;display:none;align-items:center;gap:10px;animation:fadeIn .2s}
+.pin-banner{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.5);color:#FDE68A;padding:6px 14px;border-radius:10px;font-size:12.5px;font-weight:600;display:none;align-items:center;gap:8px;animation:fadeIn .2s}
 .pin-banner.show{display:flex}
 
-/* Device Frame & Pin Layer */
-.device-outer{position:relative;transition:width .28s cubic-bezier(.22,1,.36,1)}
-.frame{background:var(--ground);border-radius:30px;box-shadow:0 28px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;border:8px solid #1E293B;position:relative;transition:all .25s ease}
-.frame.phone{width:390px;min-height:800px;max-width:100%}
-.frame.tablet{width:1060px;min-height:670px;max-width:100%;border-radius:22px}
-.frame.desktop{width:1160px;min-height:710px;max-width:100%;border-radius:14px;border-width:4px}
-.screen-viewport{position:relative;min-height:inherit;overflow:hidden}
+/* Device Frame & Pin Layer — auto-fit inside viewport without outer page scroll */
+.device-outer{position:relative;flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.frame{background:var(--ground);border-radius:28px;box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;border:7px solid #1E293B;position:relative;display:flex;flex-direction:column;max-height:100%}
+.frame.phone{width:378px;height:min(740px,100%);max-width:100%}
+.frame.tablet{width:min(1040px,100%);height:min(660px,100%);border-radius:20px}
+.frame.desktop{width:min(1160px,100%);height:min(700px,100%);border-radius:14px;border-width:4px}
+.screen-viewport{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
 
 /* Page Transition Animations */
 @keyframes slideInRight{from{opacity:.2;transform:translateX(36px)}to{opacity:1;transform:none}}
@@ -91,7 +91,7 @@ body{margin:0;background:#0B1120;color:var(--ink);font:15px/1.45 Inter,system-ui
 .fb-item .del{float:right;border:0;background:none;color:var(--danger);cursor:pointer;font-size:11.5px;font-weight:700}
 
 /* Authentic App Components */
-.app-pad{padding:18px;display:flex;flex-direction:column;gap:14px;min-height:800px}
+.app-pad{padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-height:100%}
 .row{display:flex;align-items:center;gap:10px}.row-b{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
@@ -124,10 +124,10 @@ body{margin:0;background:#0B1120;color:var(--ink);font:15px/1.45 Inter,system-ui
 .lbl{font-weight:700;font-size:14.5px;margin-bottom:4px;display:block}
 .muted{color:var(--muted);font-size:13px}
 .h1{font-size:25px;font-weight:800;margin:0}.h2{font-size:19px;font-weight:800;margin:0}
-.big-hero{background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;border:0;border-radius:24px;padding:26px 18px;width:100%;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 12px 28px rgba(37,99,235,.32);transition:transform .12s}
+.big-hero{background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;border:0;border-radius:22px;padding:18px 16px;width:100%;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 12px 28px rgba(37,99,235,.32);transition:transform .12s}
 .big-hero:active{transform:scale(.97)}
-.big-hero .cam{width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:34px;position:relative}
-.big-hero b{font-size:30px}.big-hero span{color:#DCE6FF;font-size:15px}
+.big-hero .cam{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:28px;position:relative}
+.big-hero b{font-size:26px}.big-hero span{color:#DCE6FF;font-size:14px}
 .offline-bar{background:var(--amberSoft);color:#7A4B00;padding:10px 16px;font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:8px}
 /* PIN Dots & Keypad */
 .pin-dots{display:flex;gap:14px;justify-content:center;margin:18px 0}
@@ -984,7 +984,7 @@ function render() {
   frame.className = 'frame ' + DEV;
   const vp = document.getElementById('viewport');
   const html = DEV === 'phone' ? renderPhone() : DEV === 'tablet' ? renderTablet() : renderDesktop();
-  vp.innerHTML = `<div class="anim-${ANIM}">${html}</div>`;
+  vp.innerHTML = `<div class="anim-${ANIM}" style="min-height:100%;display:flex;flex-direction:column">${html}</div>`;
   renderPins();
   renderSidebar();
 }
