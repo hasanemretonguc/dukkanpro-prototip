@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DükkanPro — Canlı Web Uygulaması (Mock Verili)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101828;--subtle:#344054;--muted:#667085;--line:#E4E7EC;--ground:#F5F6FA;--blue:#2563EB;--blueSoft:#EEF2FF;--green:#15803D;--amber:#F59E0B;--danger:#B91C1C}
+*{box-sizing:border-box}
+body{margin:0;background:#0B1120;color:#fff;font:14px/1.45 Inter,system-ui,sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.topbar{background:#111827;border-bottom:1px solid #1E293B;padding:8px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;z-index:50}
+.brand{font-weight:800;font-size:17px;color:#fff;text-decoration:none}.brand b{color:#60A5FA}
+.seg{display:flex;gap:4px;background:#1E293B;padding:3px;border-radius:10px;border:1px solid #334155}
+.seg a,.seg button{border:0;background:transparent;color:#CBD5E1;padding:6px 12px;border-radius:7px;font:700 13px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.seg .on{background:#2563EB;color:#fff}.seg .on.pin-on{background:#F59E0B;color:#111827}
+.hint{color:#94A3B8;font-size:12.5px}
+.top-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.tbtn{border:1px solid #334155;background:#1E293B;color:#fff;border-radius:9px;padding:7px 12px;font:700 12.5px Inter,sans-serif;cursor:pointer}
+.tbtn.primary{background:#16A34A;border-color:#16A34A}
+.workspace{display:grid;grid-template-columns:1fr 340px;flex:1;min-height:0}
+.stage{display:flex;align-items:center;justify-content:center;padding:12px;background:radial-gradient(ellipse at 50% 0%,#1E293B,#0B1120 70%);position:relative;overflow:hidden}
+.app-box{position:relative;background:#F5F6FA;border-radius:24px;border:7px solid #1E293B;box-shadow:0 24px 70px rgba(0,0,0,.55);overflow:hidden;max-height:100%;max-width:100%}
+.app-box.phone{width:390px;height:min(780px,100%)}
+.app-box.tablet{width:min(1100px,100%);height:min(700px,100%);border-radius:18px}
+.app-box.desktop{width:100%;height:100%;border-radius:12px;border-width:3px}
+#out{width:100%;height:100%;position:relative}
+#avalonia-loader{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#F5F6FA;color:#101828;z-index:20;text-align:center;padding:24px}
+.spin{width:38px;height:38px;border:4px solid #DBEAFE;border-top-color:#2563EB;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pin-layer{position:absolute;inset:0;z-index:30;pointer-events:none}
+.pin-layer.active{pointer-events:auto;cursor:crosshair;background:rgba(245,158,11,.07)}
+.pin{position:absolute;transform:translate(-50%,-100%);width:28px;height:28px;border-radius:50% 50% 50% 4px;background:#F59E0B;color:#111827;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.35);display:grid;place-items:center;font:800 12px Inter,sans-serif;cursor:pointer;pointer-events:auto}
+.pin-pop{position:absolute;z-index:40;width:250px;background:#fff;color:#101828;border-radius:12px;padding:10px;box-shadow:0 16px 36px rgba(0,0,0,.3);pointer-events:auto}
+.pin-pop textarea{width:100%;border:1px solid #D0D5DD;border-radius:8px;padding:7px;font:13px Inter,sans-serif}
+.side{background:#fff;color:#101828;border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.side h2{margin:0;font-size:16px}.side input,.side textarea{width:100%;border:1px solid #D0D5DD;border-radius:9px;padding:8px;font:13px Inter,sans-serif}
+.fb-list{display:flex;flex-direction:column;gap:7px;overflow:auto}
+.fb-item{background:#F9FAFB;border:1px solid var(--line);border-left:3px solid #F59E0B;border-radius:9px;padding:8px 10px;font-size:12.5px}
+.fb-item .del{float:right;border:0;background:none;color:var(--danger);cursor:pointer;font-weight:700}
+@media (max-width:960px){.workspace{grid-template-columns:1fr}.side{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../">DÜKKAN<b>PRO</b> · Canlı</a>
+  <div class="seg" id="modeLinks">
+    <a href="?mode=phone" data-m="phone">📱 Telefon</a>
+    <a href="?mode=tablet" data-m="tablet">📟 Tablet</a>
+    <a href="?mode=desktop" data-m="desktop">🖥️ Masaüstü</a>
+  </div>
+  <div class="seg">
+    <button class="on" id="useBtn">🖱️ Kullan</button>
+    <button id="pinBtn">📍 Noktaya Yorum (C)</button>
+  </div>
+  <span class="hint">Demo giriş: Bağlan → Ahmet Usta → PIN <b>1234</b></span>
+  <div class="top-right">
+    <button class="tbtn primary" id="copyBtn">Yorumları Kopyala</button>
+    <a class="tbtn" href="../prototip.html" style="text-decoration:none">Hızlı Prototip</a>
+  </div>
+</header>
+
+<div class="workspace">
+  <main class="stage">
+    <div class="app-box phone" id="appBox">
+      <div id="out">
+        <div id="avalonia-loader">
+          <div class="spin"></div>
+          <b>DükkanPro canlı uygulaması yükleniyor…</b>
+          <span style="color:#667085;font-size:13px">Gerçek C# / Avalonia uygulaması tarayıcında açılıyor (ilk seferde ~5 sn).</span>
+        </div>
+      </div>
+      <div class="pin-layer" id="pinLayer"></div>
+    </div>
+  </main>
+  <aside class="side">
+    <h2>Canlı Uygulama Yorumları</h2>
+    <p style="margin:0;color:var(--muted);font-size:12.5px">Bu birebir gerçek DükkanPro uygulamasıdır (mock dükkân verisiyle). Üstten <b>📍 Noktaya Yorum</b> açıp ekrandaki herhangi bir noktaya iğne bırakabilirsin.</p>
+    <input id="who" placeholder="Adın / Dükkânın (isteğe bağlı)">
+    <textarea id="genNote" rows="3" placeholder="Genel yorumun…"></textarea>
+    <button class="tbtn primary" id="addGen" style="width:100%">Genel yorum ekle</button>
+    <div class="fb-list" id="fbList"></div>
+  </aside>
+</div>
+
+<script>
+const mode = new URLSearchParams(location.search).get('mode') || 'phone';
+document.getElementById('appBox').className = 'app-box ' + mode;
+document.querySelectorAll('#modeLinks a').forEach(a => a.classList.toggle('on', a.dataset.m === mode));
+
+const KEY = 'dukkanpro-live-wasm-comments';
+let comments = [];
+try { comments = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch {}
+let pinMode = false, openIdx = null;
+const save = () => localStorage.setItem(KEY, JSON.stringify(comments));
+const pinLayer = document.getElementById('pinLayer');
+
+function setPinMode(on) {
+  pinMode = on; openIdx = null;
+  document.getElementById('useBtn').classList.toggle('on', !on);
+  document.getElementById('pinBtn').classList.toggle('on', on);
+  document.getElementById('pinBtn').classList.toggle('pin-on', on);
+  renderPins();
+}
+document.getElementById('useBtn').onclick = () => setPinMode(false);
+document.getElementById('pinBtn').onclick = () => setPinMode(!pinMode);
+window.addEventListener('keydown', e => {
+  if (e.key.toLowerCase() === 'c' && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) setPinMode(!pinMode);
+});
+pinLayer.onclick = e => {
+  if (!pinMode || e.target !== pinLayer) return;
+  const r = pinLayer.getBoundingClientRect();
+  comments.push({ kind: 'pin', mode, x: Math.round(((e.clientX - r.left) / r.width) * 100), y: Math.round(((e.clientY - r.top) / r.height) * 100), text: '' });
+  openIdx = comments.length - 1; save(); renderPins(); renderList();
+};
+function renderPins() {
+  pinLayer.classList.toggle('active', pinMode);
+  const pins = comments.map((c, i) => ({ ...c, i })).filter(c => c.kind === 'pin' && c.mode === mode);
+  let html = pins.map((p, n) => `<button class="pin" style="left:${p.x}%;top:${p.y}%" onclick="event.stopPropagation();openIdx=${openIdx===p.i?'null':p.i};renderPins()">${n+1}</button>`).join('');
+  if (openIdx !== null && comments[openIdx]) {
+    const p = comments[openIdx];
+    html += `<div class="pin-pop" style="left:${Math.min(p.x,55)}%;top:${Math.min(p.y,72)}%" onclick="event.stopPropagation()">
+      <textarea id="pt" rows="3" placeholder="Bu nokta için yorumun…">${(p.text||'').replace(/</g,'&lt;')}</textarea>
+      <div style="display:flex;gap:6px;margin-top:6px;justify-content:flex-end">
+        <button class="tbtn" onclick="comments.splice(${openIdx},1);openIdx=null;save();renderPins();renderList()">Sil</button>
+        <button class="tbtn primary" onclick="comments[${openIdx}].text=document.getElementById('pt').value;openIdx=null;save();renderPins();renderList()">Kaydet</button>
+      </div>
+    </div>`;
+  }
+  pinLayer.innerHTML = html;
+}
+function renderList() {
+  document.getElementById('fbList').innerHTML = comments.map((c, i) => `<div class="fb-item">
+    <button class="del" onclick="comments.splice(${i},1);save();renderPins();renderList()">Sil</button>
+    <b>${c.kind==='pin'?`📍 ${c.mode} (%${c.x},%${c.y})`:`💬 ${c.mode} (genel)`}</b>
+    <div>${(c.text||'(boş)').replace(/</g,'&lt;')}</div>
+  </div>`).join('') || '<div style="color:#667085;font-size:12.5px">Henüz yorum yok.</div>';
+}
+document.getElementById('addGen').onclick = () => {
+  const t = document.getElementById('genNote').value.trim();
+  if (!t) return;
+  comments.push({ kind: 'gen', mode, text: t });
+  document.getElementById('genNote').value = '';
+  save(); renderList();
+};
+document.getElementById('copyBtn').onclick = async () => {
+  const who = document.getElementById('who').value.trim();
+  const txt = [`# DükkanPro Canlı Web Yorumları${who?' — '+who:''}`, ...comments.map(c => `- [${c.mode}${c.kind==='pin'?` %${c.x},%${c.y}`:''}] ${c.text}`)].join('\n');
+  try { await navigator.clipboard.writeText(txt); alert('Yorumlar kopyalandı!'); } catch { prompt('Kopyala:', txt); }
+};
+renderPins(); renderList();
+</script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
