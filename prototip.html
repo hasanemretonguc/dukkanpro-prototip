@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DükkanPro — İnteraktif Tasarım Prototipi & Geri Bildirim</title>
+<title>DükkanPro — Canlı Uygulama Prototipi & Nokta Yorumu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -13,52 +13,93 @@
   --danger:#B91C1C;--dangerSoft:#FBE4E4;--warn:#B45309;--amberSoft:#FDF0CC;--white:#FFFFFF;
 }
 *{box-sizing:border-box}
-body{margin:0;background:#0F172A;color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
-/* Top Shell Bar */
-.topbar{background:#111827;color:#fff;border-bottom:1px solid #1F2937;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:40}
-.brand{font-weight:800;font-size:18px;letter-spacing:-.02em;color:#fff;text-decoration:none}.brand b{color:#60A5FA}
-.dev-tabs{display:flex;gap:6px;background:#1F2937;padding:4px;border-radius:12px}
-.dev-tab{border:0;background:transparent;color:#CBD5E1;padding:7px 14px;border-radius:9px;font:700 14px Inter,sans-serif;cursor:pointer}
-.dev-tab.on{background:#2563EB;color:#fff}
+body{margin:0;background:#0B1120;color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+
+/* Top Bar */
+.topbar{background:rgba(15,23,42,.92);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid #1E293B;padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:60}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.02em;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:#3B82F6;box-shadow:0 0 12px #3B82F6}
+.brand b{color:#60A5FA}
+.seg{display:flex;gap:4px;background:#1E293B;padding:4px;border-radius:12px;border:1px solid #334155}
+.seg button{border:0;background:transparent;color:#CBD5E1;padding:7px 13px;border-radius:8px;font:700 13.5px Inter,sans-serif;cursor:pointer;transition:all .18s}
+.seg button.on{background:#2563EB;color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.4)}
+.mode-seg button.on.pin-on{background:#F59E0B;color:#111827;box-shadow:0 2px 10px rgba(245,158,11,.45)}
 .top-right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.badge-cnt{background:#1F2937;color:#93C5FD;border:1px solid #334155;border-radius:999px;padding:5px 12px;font:700 13px Inter,sans-serif}
-.tbtn{border:1px solid #334155;background:#1E293B;color:#fff;border-radius:10px;padding:8px 14px;font:700 13px Inter,sans-serif;cursor:pointer}
-.tbtn.primary{background:#15803D;border-color:#15803D}
+.cnt-pill{background:#1E293B;color:#93C5FD;border:1px solid #334155;border-radius:999px;padding:6px 12px;font:700 13px Inter,sans-serif}
+.tbtn{border:1px solid #334155;background:#1E293B;color:#fff;border-radius:10px;padding:8px 14px;font:700 13px Inter,sans-serif;cursor:pointer;transition:transform .1s,filter .15s}
+.tbtn:active{transform:scale(.96)}
+.tbtn.primary{background:#16A34A;border-color:#16A34A}
 .tbtn:hover{filter:brightness(1.1)}
-/* Main Split: Stage + Feedback Sidebar */
-.workspace{display:grid;grid-template-columns:1fr 360px;flex:1;min-height:0}
-.stage-wrap{padding:20px;display:flex;flex-direction:column;align-items:center;gap:14px;overflow:auto;background:radial-gradient(circle at top,#1E293B,#0F172A 65%)}
-.screen-pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:1100px}
-.sp{border:1px solid #334155;background:#1E293B;color:#CBD5E1;border-radius:999px;padding:5px 12px;font:600 12.5px Inter,sans-serif;cursor:pointer}
-.sp.on{background:#fff;color:#101828;border-color:#fff}
-.sp .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22C55E;margin-left:6px;vertical-align:middle}
-/* Device Frames */
-.frame{background:var(--ground);border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden;border:6px solid #1E293B;position:relative}
-.frame.phone{width:390px;min-height:780px;max-width:100%}
-.frame.tablet{width:1040px;min-height:660px;max-width:100%;border-radius:20px}
-.frame.desktop{width:1140px;min-height:700px;max-width:100%;border-radius:14px;border-width:3px}
+
+/* Workspace */
+.workspace{display:grid;grid-template-columns:1fr 370px;flex:1;min-height:0}
+.stage-wrap{padding:18px 20px 40px;display:flex;flex-direction:column;align-items:center;gap:14px;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#1E293B 0%,#0B1120 70%)}
+.flow-bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:1140px;align-items:center}
+.sp{border:1px solid #334155;background:rgba(30,41,59,.8);color:#CBD5E1;border-radius:999px;padding:5px 11px;font:600 12px Inter,sans-serif;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px}
+.sp:hover{border-color:#60A5FA;color:#fff}
+.sp.on{background:#fff;color:#101828;border-color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.sp .pdot{width:7px;height:7px;border-radius:50%;background:#F59E0B}
+.pin-banner{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.5);color:#FDE68A;padding:8px 16px;border-radius:12px;font-size:13.5px;font-weight:600;display:none;align-items:center;gap:10px;animation:fadeIn .2s}
+.pin-banner.show{display:flex}
+
+/* Device Frame & Pin Layer */
+.device-outer{position:relative;transition:width .28s cubic-bezier(.22,1,.36,1)}
+.frame{background:var(--ground);border-radius:30px;box-shadow:0 28px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;border:8px solid #1E293B;position:relative;transition:all .25s ease}
+.frame.phone{width:390px;min-height:800px;max-width:100%}
+.frame.tablet{width:1060px;min-height:670px;max-width:100%;border-radius:22px}
+.frame.desktop{width:1160px;min-height:710px;max-width:100%;border-radius:14px;border-width:4px}
+.screen-viewport{position:relative;min-height:inherit;overflow:hidden}
+
+/* Page Transition Animations */
+@keyframes slideInRight{from{opacity:.2;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes slideInLeft{from{opacity:.2;transform:translateX(-36px)}to{opacity:1;transform:none}}
+@keyframes fadeScale{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes drawerIn{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scanBeam{0%,100%{top:12%;opacity:.9}50%{top:82%;opacity:1}}
+@keyframes pulseRing{0%{transform:scale(.9);opacity:.8}70%{transform:scale(1.35);opacity:0}100%{transform:scale(1.35);opacity:0}}
+@keyframes popIn{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes drawCheck{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+.anim-fwd{animation:slideInRight .26s cubic-bezier(.22,1,.36,1)}
+.anim-back{animation:slideInLeft .24s cubic-bezier(.22,1,.36,1)}
+.anim-fade{animation:fadeScale .22s ease-out}
+.drawer-anim{animation:drawerIn .24s cubic-bezier(.22,1,.36,1)}
+
+/* Pin Overlay (Figma-style commenting on ANY spot!) */
+.pin-layer{position:absolute;inset:0;z-index:30;pointer-events:none}
+.pin-layer.active{pointer-events:auto;cursor:crosshair;background:rgba(245,158,11,.06)}
+.pin{position:absolute;transform:translate(-50%,-100%);width:30px;height:30px;border-radius:50% 50% 50% 4px;background:#F59E0B;color:#111827;border:2.5px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.35);display:grid;place-items:center;font:800 13px Inter,sans-serif;cursor:pointer;pointer-events:auto;animation:popIn .22s cubic-bezier(.22,1,.36,1);transition:transform .12s}
+.pin:hover,.pin.open{transform:translate(-50%,-100%) scale(1.18);background:#EA580C;color:#fff;z-index:35}
+.pin-pop{position:absolute;z-index:40;width:270px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 16px 40px rgba(16,24,40,.28);pointer-events:auto;animation:fadeScale .15s}
+.pin-pop textarea{width:100%;border:1px solid var(--field);border-radius:8px;padding:8px;font:13.5px Inter,sans-serif;resize:none}
+.pin-pop .p-acts{display:flex;gap:6px;margin-top:8px;justify-content:flex-end}
+
 /* Feedback Sidebar */
-.fb-side{background:#fff;border-left:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:14px;overflow:auto}
-.fb-side h2{margin:0;font-size:18px}.fb-sub{color:var(--muted);font-size:13px;margin:0}
-.fb-screen-tag{background:var(--blueSoft);color:var(--blueDark);padding:8px 12px;border-radius:10px;font-weight:700;font-size:14px}
+.fb-side{background:#fff;border-left:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px;overflow:auto;max-height:calc(100vh - 58px);position:sticky;top:58px}
+.fb-side h2{margin:0;font-size:17px}.fb-sub{color:var(--muted);font-size:12.5px;margin:2px 0 0}
+.fb-tag{background:var(--blueSoft);color:var(--blueDark);padding:8px 12px;border-radius:10px;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}
 .vote-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.vbtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px;font:700 14px Inter,sans-serif;cursor:pointer;color:var(--subtle)}
+.vbtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px;font:700 13.5px Inter,sans-serif;cursor:pointer;color:var(--subtle);transition:all .15s}
 .vbtn.ok.on{background:var(--successSoft);border-color:var(--green);color:var(--success)}
 .vbtn.fix.on{background:var(--amberSoft);border-color:var(--warn);color:var(--warn)}
-.fb-side textarea,.fb-side input{width:100%;border:1px solid var(--field);border-radius:10px;padding:10px;font:14px Inter,sans-serif;resize:vertical}
+.fb-side textarea,.fb-side input{width:100%;border:1px solid var(--field);border-radius:10px;padding:9px 10px;font:13.5px Inter,sans-serif}
 .fb-side textarea:focus,.fb-side input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
-.fb-list{display:flex;flex-direction:column;gap:8px;margin-top:4px}
-.fb-item{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px}
-.fb-item b{display:block;margin-bottom:3px;color:var(--ink)}
-.fb-item .del{float:right;border:0;background:none;color:var(--danger);cursor:pointer;font-size:12px;font-weight:700}
-/* Shared App UI Components */
-.app-pad{padding:18px;display:flex;flex-direction:column;gap:14px;min-height:100%}
+.fb-list{display:flex;flex-direction:column;gap:8px;overflow:auto}
+.fb-item{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:10px;padding:9px 11px;font-size:12.5px;cursor:pointer;transition:border-color .12s}
+.fb-item.is-pin{border-left-color:#F59E0B}
+.fb-item:hover{border-color:var(--blue)}
+.fb-item .del{float:right;border:0;background:none;color:var(--danger);cursor:pointer;font-size:11.5px;font-weight:700}
+
+/* Authentic App Components */
+.app-pad{padding:18px;display:flex;flex-direction:column;gap:14px;min-height:800px}
 .row{display:flex;align-items:center;gap:10px}.row-b{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
-.card.click{cursor:pointer;transition:border-color .12s,transform .08s}.card.click:hover{border-color:var(--blue)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card.click{cursor:pointer;transition:transform .12s,border-color .12s,box-shadow .12s}
+.card.click:hover{border-color:var(--blue);box-shadow:0 4px 12px rgba(37,99,235,.08)}
+.card.click:active{transform:scale(.985)}
 .card.sel{background:var(--blueSoft);border-color:var(--blue)}
 .plate{display:inline-flex;align-items:stretch;border:2px solid var(--ink);border-radius:7px;overflow:hidden;background:#fff;font-family:'Roboto Mono',monospace;font-weight:700;font-size:18px;line-height:1}
 .plate i{background:#1F4FD8;color:#fff;font-style:normal;font-size:10px;display:flex;align-items:flex-end;padding:4px 5px;font-family:Inter,sans-serif}
@@ -66,96 +107,128 @@ body{margin:0;background:#0F172A;color:var(--ink);font:15px/1.45 Inter,system-ui
 .badge{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700}
 .b-blue{background:var(--blueSoft);color:var(--blueDark)}.b-amber{background:var(--amberSoft);color:var(--warn)}
 .b-green{background:var(--successSoft);color:var(--success)}.b-red{background:var(--dangerSoft);color:var(--danger)}.b-gray{background:var(--tint);color:var(--subtle)}
-.btn{border:1px solid var(--field);background:#fff;color:var(--ink);border-radius:14px;padding:12px 16px;font:700 16px Inter,sans-serif;cursor:pointer;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
-.btn:hover{filter:brightness(.97)}
+.btn{border:1px solid var(--field);background:#fff;color:var(--ink);border-radius:14px;padding:11px 16px;font:700 15.5px Inter,sans-serif;cursor:pointer;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;transition:transform .1s,filter .15s,background .15s}
+.btn:hover{filter:brightness(.97)}.btn:active{transform:scale(.97)}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.money{background:var(--green);border-color:var(--green);color:#fff}
 .btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn.danger{background:#fff;border-color:var(--danger);color:var(--danger)}
-.btn.big{min-height:72px;font-size:22px;border-radius:20px;width:100%}
+.btn.big{min-height:74px;font-size:22px;border-radius:20px;width:100%}
 .btn.full{width:100%}
-.chip{border:1px solid var(--field);background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px;font:700 15px Inter,sans-serif;cursor:pointer;min-height:48px}
+.chip{border:1px solid var(--field);background:#fff;color:var(--ink);border-radius:999px;padding:10px 15px;font:700 15px Inter,sans-serif;cursor:pointer;min-height:48px;transition:all .14s}
+.chip:active{transform:scale(.96)}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.inp{width:100%;border:1.5px solid var(--field);border-radius:14px;padding:12px 14px;font:600 18px Inter,sans-serif;background:#fff;color:var(--ink)}
+.inp{width:100%;border:1.5px solid var(--field);border-radius:14px;padding:12px 14px;font:600 17px Inter,sans-serif;background:#fff;color:var(--ink)}
 .inp:focus{outline:2px solid var(--blue);border-color:var(--blue)}
-.lbl{font-weight:700;font-size:15px;margin-bottom:4px;display:block}
-.muted{color:var(--muted);font-size:13.5px}
-.h1{font-size:26px;font-weight:800;margin:0}.h2{font-size:20px;font-weight:800;margin:0}
-.big-hero{background:var(--blue);color:#fff;border:0;border-radius:22px;padding:28px 18px;width:100%;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
-.big-hero .cam{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:34px}
+.lbl{font-weight:700;font-size:14.5px;margin-bottom:4px;display:block}
+.muted{color:var(--muted);font-size:13px}
+.h1{font-size:25px;font-weight:800;margin:0}.h2{font-size:19px;font-weight:800;margin:0}
+.big-hero{background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;border:0;border-radius:24px;padding:26px 18px;width:100%;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 12px 28px rgba(37,99,235,.32);transition:transform .12s}
+.big-hero:active{transform:scale(.97)}
+.big-hero .cam{width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:34px;position:relative}
 .big-hero b{font-size:30px}.big-hero span{color:#DCE6FF;font-size:15px}
-.offline-bar{background:var(--amberSoft);color:#7A4B00;padding:10px 16px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
-/* Tablet Layout */
-.t-shell{display:grid;grid-template-columns:76px 1fr;min-height:660px}
-.t-rail{background:#fff;border-right:1px solid var(--line);padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.t-rail .logo{width:44px;height:44px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:8px}
-.t-nav{width:62px;height:56px;border:0;background:transparent;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 11px Inter,sans-serif;color:var(--subtle)}
+.offline-bar{background:var(--amberSoft);color:#7A4B00;padding:10px 16px;font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:8px}
+/* PIN Dots & Keypad */
+.pin-dots{display:flex;gap:14px;justify-content:center;margin:18px 0}
+.pin-dot{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--field);background:#fff;transition:all .15s}
+.pin-dot.fill{background:var(--blue);border-color:var(--blue);transform:scale(1.15)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto;width:100%}
+.key{height:64px;border-radius:16px;border:1px solid var(--line);background:#fff;font:800 24px Inter,sans-serif;cursor:pointer;transition:transform .08s,background .1s}
+.key:active{transform:scale(.93);background:var(--blueSoft)}
+/* Live Scanner */
+.scan-box{position:relative;border:3px solid #3B82F6;border-radius:20px;padding:42px 16px;overflow:hidden;background:linear-gradient(180deg,rgba(30,41,59,.9),rgba(15,23,42,.95))}
+.scan-beam{position:absolute;left:10px;right:10px;height:3px;background:linear-gradient(90deg,transparent,#38BDF8,#60A5FA,transparent);box-shadow:0 0 14px #38BDF8;animation:scanBeam 2s ease-in-out infinite}
+.mic-btn{position:relative;width:54px;height:54px;border-radius:18px;border:0;background:var(--ink);color:#fff;font-size:22px;cursor:pointer}
+.mic-btn.on::after{content:"";position:absolute;inset:-4px;border-radius:22px;border:3px solid var(--blue);animation:pulseRing 1.2s infinite}
+/* Tablet */
+.t-shell{display:grid;grid-template-columns:80px 1fr;min-height:670px}
+.t-rail{background:#fff;border-right:1px solid var(--line);padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.t-rail .logo{width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:8px}
+.t-nav{width:66px;height:58px;border:0;background:transparent;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 11.5px Inter,sans-serif;color:var(--subtle);transition:all .14s}
 .t-nav.on{background:var(--blueSoft);color:var(--blue)}
-.t-main{display:flex;flex-direction:column}
+.t-main{display:flex;flex-direction:column;position:relative}
 .t-top{background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .t-split{display:grid;grid-template-columns:340px 1fr;gap:16px;padding:16px;flex:1}
-/* Desktop Layout */
-.d-top{background:#fff;border-bottom:1px solid var(--line);padding:12px 22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.d-nav{border:0;background:transparent;padding:8px 14px;border-radius:999px;font:600 14px Inter,sans-serif;color:var(--subtle);cursor:pointer}
-.d-nav.on{background:var(--blueSoft);color:var(--blueDark);font-weight:700}
+.t-overlay{position:absolute;inset:0;background:rgba(16,24,40,.38);display:flex;justify-content:flex-end;z-index:10;animation:fadeIn .18s}
+.t-drawer{width:500px;max-width:92%;background:#fff;height:100%;padding:22px;display:flex;flex-direction:column;gap:12px;overflow:auto;box-shadow:-12px 0 36px rgba(0,0,0,.2)}
+/* Desktop */
+.d-top{background:#fff;border-bottom:1px solid var(--line);padding:11px 22px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.d-nav{border:0;background:transparent;padding:8px 13px;border-radius:999px;font:600 13.5px Inter,sans-serif;color:var(--subtle);cursor:pointer;transition:all .14s}
+.d-nav:hover{background:var(--ground)}.d-nav.on{background:var(--blueSoft);color:var(--blueDark);font-weight:700}
 .d-body{padding:20px 24px;display:flex;flex-direction:column;gap:16px}
 .d-split{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
 .d-split-eq{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-.qr-box{width:190px;height:190px;border:3px solid var(--ink);border-radius:14px;background:#fff;margin:8px auto;display:grid;place-items:center;text-align:center;padding:12px;font:700 13px 'Roboto Mono',monospace}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:80}
+.qr-box{width:190px;height:190px;border:3px solid var(--ink);border-radius:16px;background:#fff;margin:8px auto;display:grid;place-items:center;text-align:center;padding:12px;font:700 13px 'Roboto Mono',monospace}
+.check-svg path{stroke-dasharray:60;stroke-dashoffset:0;animation:drawCheck .55s ease-out}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .toast.show{opacity:1}
-@media (max-width:1020px){.workspace{grid-template-columns:1fr}.fb-side{border-left:0;border-top:2px solid var(--line)}}
+@media (max-width:1060px){.workspace{grid-template-columns:1fr}.fb-side{position:static;max-height:none;border-left:0;border-top:2px solid var(--line)}}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="./">DÜKKAN<b>PRO</b></a>
-  <div class="dev-tabs">
-    <button class="dev-tab on" data-dev="phone">📱 Telefon</button>
-    <button class="dev-tab" data-dev="tablet">📟 Tablet</button>
-    <button class="dev-tab" data-dev="desktop">🖥️ Masaüstü (PC)</button>
+  <a class="brand" href="./"><span class="dot"></span>DÜKKAN<b>PRO</b></a>
+  <div class="seg" id="devSeg">
+    <button class="on" data-dev="phone">📱 Telefon</button>
+    <button data-dev="tablet">📟 Tablet</button>
+    <button data-dev="desktop">🖥️ Masaüstü</button>
+  </div>
+  <div class="seg mode-seg" id="modeSeg">
+    <button class="on" data-mode="use">🖱️ Kullan</button>
+    <button data-mode="pin">📍 Noktaya Yorum Ekle (C)</button>
   </div>
   <div class="top-right">
-    <span class="badge-cnt" id="fbCount">0 geri bildirim</span>
-    <button class="tbtn primary" id="copyAll">Geri Bildirimleri Kopyala</button>
+    <span class="cnt-pill" id="fbCount">0 yorum</span>
+    <button class="tbtn primary" id="copyAll">Tüm Yorumları Kopyala</button>
     <button class="tbtn" id="dlAll">JSON İndir</button>
   </div>
 </header>
 
 <div class="workspace">
   <main class="stage-wrap">
-    <div class="screen-pills" id="screenPills"></div>
-    <div class="frame phone" id="stage"></div>
+    <div class="pin-banner" id="pinBanner">📍 <b>Nokta Yorumu Modu açık:</b> Ekranın istediğin yerine tıkla, iğne bırakıp yorum yaz. Kullanıma dönmek için <b>🖱️ Kullan</b> veya <b>C</b> tuşuna bas.</div>
+    <div class="flow-bar" id="flowBar"></div>
+    <div class="device-outer">
+      <div class="frame phone" id="frame">
+        <div class="screen-viewport" id="viewport"></div>
+        <div class="pin-layer" id="pinLayer"></div>
+      </div>
+    </div>
   </main>
+
   <aside class="fb-side">
     <div>
-      <h2>Bu ekran için geri bildirim</h2>
-      <p class="fb-sub">Her düğmeye tıklayarak uygulamayı gerçek akış gibi deneyebilir, bulunduğun ekrana yorum bırakabilirsin.</p>
+      <h2>Ekran & Nokta Yorumları</h2>
+      <p class="fb-sub">Uygulamayı girişten başlayarak gerçek akış gibi kullan. Herhangi bir noktaya iğne bırakmak için üstten <b>📍 Noktaya Yorum Ekle</b> seç.</p>
     </div>
-    <div class="fb-screen-tag" id="fbScreenTag">Telefon · Ana ekran</div>
+    <div class="fb-tag"><span id="fbScreenTag">Telefon · Giriş</span><button type="button" id="quickPin" style="border:0;background:#fff;color:var(--blueDark);border-radius:8px;padding:4px 9px;font:700 12px Inter,sans-serif;cursor:pointer">+ İğne bırak</button></div>
     <input id="reviewerName" type="text" placeholder="Adın / Dükkânın (isteğe bağlı)">
     <div class="vote-row">
-      <button type="button" class="vbtn ok" id="voteOk">👍 Beğendim</button>
+      <button type="button" class="vbtn ok" id="voteOk">👍 Ekran iyi</button>
       <button type="button" class="vbtn fix" id="voteFix">🔧 Düzenlensin</button>
     </div>
-    <textarea id="fbText" rows="4" placeholder="Bu ekranda ne iyi, ne zor, ne eksik? (Örn: 'Düğme daha büyük olsun', 'Şu alan gereksiz')"></textarea>
-    <button type="button" class="btn primary full" id="saveFb">Bu ekrana yorumu kaydet</button>
-    <div>
-      <div class="row-b"><b style="font-size:14px">Kayıtlı yorumların</b><button type="button" id="clearFb" style="border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px">Temizle</button></div>
-      <div class="fb-list" id="fbList"></div>
-    </div>
+    <textarea id="fbText" rows="3" placeholder="Bu ekranın geneli için yorumun…"></textarea>
+    <button type="button" class="btn primary full" id="saveFb">Genel yorumu kaydet</button>
+    <div class="row-b" style="margin-top:4px"><b style="font-size:13.5px">Tüm kayıtlı yorumlar (iğne + genel)</b><button type="button" id="clearFb" style="border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px">Temizle</button></div>
+    <div class="fb-list" id="fbList"></div>
   </aside>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-// Mock shop data (mutable during prototype session so clicking buttons feels like the real app!)
 const DB = {
+  users: [
+    { name: 'Ahmet Usta', role: 'Dükkân sahibi', initials: 'AU' },
+    { name: 'Mehmet Usta', role: 'Usta', initials: 'MU' },
+    { name: 'Hasan Usta', role: 'Usta', initials: 'HU' },
+  ],
+  signedInUser: 'Ahmet Usta',
+  pinInput: '',
   jobs: [
-    { id: 1042, plate: '34 TRN 153', car: 'Fiat Egea 1.3 Multijet · 2020', vin: 'ZFA35600006R12345', km: '142.300', customer: 'Ahmet Kaya', phone: '0532 000 55 66', complaint: 'Fren sesi var', status: 'Tamirde', due: 'Bugün 17:00', paid: 0, items: [{ name: 'Ön fren balata takımı', meta: 'Parça · 1 adet', price: 1650 }, { name: 'Fren balata işçiliği', meta: 'İşçilik', price: 1200 }] },
-    { id: 1041, plate: '06 AGF 353', car: 'VW Golf 1.6 TDI · 2018', vin: 'WVWZZZ1KZ9W123456', km: '188.500', customer: 'Mehmet Demir', phone: '0533 111 22 33', complaint: 'Periyodik bakım', status: 'Parça bekliyor', due: 'Yarın 11:00', paid: 0, items: [{ name: 'Motor yağı 5W-30 + filtre', meta: 'Parça', price: 2400 }, { name: 'Bakım işçiliği', meta: 'İşçilik', price: 1800 }] },
-    { id: 1040, plate: '34 BJK 190', car: 'Ford Focus 1.5 · 2019', vin: 'WF05XXGCC5KR99881', km: '96.200', customer: 'Hasan Çelik', phone: '0542 444 55 66', complaint: 'Yağ + filtre değişimi', status: 'Hazır', due: 'Bugün 15:30', paid: 0, items: [{ name: 'Yağ değişimi', meta: 'İşçilik + parça', price: 1650 }] },
+    { id: 1042, plate: '34 TRN 153', car: 'Fiat Egea 1.3 Multijet · 2020', vin: 'ZFA35600006R12345', km: '142.300', loc: 'Lift 2', customer: 'Ahmet Kaya', phone: '0532 000 55 66', complaint: 'Fren sesi var', status: 'Tamirde', due: 'Bugün 17:00', paid: 0, photos: 2, items: [{ name: 'Ön fren balata takımı', meta: 'Parça · 1 adet · Stoktan düştü', price: 1650 }, { name: 'Fren balata işçiliği', meta: 'İşçilik · Ahmet Usta', price: 1200 }] },
+    { id: 1041, plate: '06 AGF 353', car: 'VW Golf 1.6 TDI · 2018', vin: 'WVWZZZ1KZ9W123456', km: '188.500', loc: 'Lift 1', customer: 'Mehmet Demir', phone: '0533 111 22 33', complaint: 'Periyodik bakım', status: 'Parça bekliyor', due: 'Yarın 11:00', paid: 0, photos: 1, items: [{ name: 'Motor yağı 5W-30 + filtre', meta: 'Parça', price: 2400 }, { name: 'Bakım işçiliği', meta: 'İşçilik', price: 1800 }] },
+    { id: 1040, plate: '34 BJK 190', car: 'Ford Focus 1.5 · 2019', vin: 'WF05XXGCC5KR99881', km: '96.200', loc: 'Bahçe', customer: 'Hasan Çelik', phone: '0542 444 55 66', complaint: 'Yağ + filtre değişimi', status: 'Hazır', due: 'Bugün 15:30', paid: 0, photos: 0, items: [{ name: 'Yağ değişimi', meta: 'İşçilik + parça', price: 1650 }] },
   ],
   parts: [
     { id: 1, name: 'Ön fren balata takımı', brand: 'Bosch · 0986494123', supplier: 'Anadolu Oto', qty: 2, min: 5, price: 1650, fits: ['Fiat Egea', 'Fiat Linea'] },
@@ -176,11 +249,14 @@ const DB = {
   ocrEnabled: true,
   activeJobId: 1042,
   activePartId: 1,
-  draftPlate: '34 YEN 456',
+  draftPlate: '34 TRM 153',
+  ocrReadPlate: '34 TRM 153',
   draftComplaints: ['Fren sesi var'],
   draftPayMethod: 'Nakit',
   draftItemName: 'Balata',
   draftItemPrice: '1250',
+  scanTab: 'Plaka',
+  micListening: false,
   offlineMode: false,
 };
 
@@ -192,127 +268,214 @@ const plateHtml = p => `<span class="plate"><i>TR</i><span>${p}</span></span>`;
 
 const SCREENS = {
   phone: [
-    ['home', 'Ana ekran'], ['scan', 'Canlı tarama'], ['plate', 'Plakayı yaz'], ['newveh', 'Yeni araç'],
-    ['complaint', 'Şikayet'], ['work', 'İş'], ['additem', 'Kalem ekle'], ['pay', 'Ödeme'], ['done', 'Teslim edildi'], ['stock', 'Parçalarım']
+    ['connect', '1. Bağlan'], ['users', '2. Kim?'], ['pin', '3. PIN'], ['home', '4. Ana ekran'],
+    ['scan', '5. Canlı tarama'], ['found', '6. Plaka bulundu'], ['plate', '7. Plakayı yaz'],
+    ['vehicle', '8. Kayıtlı araç'], ['newveh', '9. Yeni araç'], ['complaint', '10. Şikayet'],
+    ['work', '11. İş'], ['additem', '12. Kalem ekle'], ['details', '13. Detaylar'],
+    ['pay', '14. Ödeme'], ['done', '15. Teslim'], ['stock', 'Parçalarım'], ['settings', 'Ayarlar']
   ],
   tablet: [
-    ['jobs', 'İş emirleri'], ['newjob', 'Yeni araç & iş'], ['detail', 'İş emri detayı'], ['additem', 'Kalem ekle'],
-    ['pay', 'Ödeme ve teslim'], ['vehicles', 'Araçlar'], ['parts', 'Parçalarım'], ['offline', 'Çevrimdışı']
+    ['login', '1. Giriş / PIN'], ['jobs', '2. İş emirleri'], ['newjob', '3. Yan: Yeni iş'],
+    ['detail', '4. İş detayı'], ['additem', '5. Yan: Kalem'], ['pay', '6. Yan: Ödeme'],
+    ['vehicles', 'Araçlar'], ['parts', 'Parçalarım'], ['offline', 'Çevrimdışı']
   ],
   desktop: [
-    ['jobs', 'İş emirleri'], ['newjob', 'Yeni iş emri'], ['detail', 'İş emri detayı'], ['pay', 'Ödeme'],
-    ['vehicles', 'Araçlar'], ['customers', 'Müşteriler'], ['parts', 'Parçalarım'], ['reports', 'Raporlar'],
-    ['devices', 'Cihazlar & Kurulum'], ['updates', 'Güncelleme & Plaka Okuma']
+    ['login', '1. Giriş'], ['jobs', '2. İş emirleri'], ['newjob', '3. Yeni iş'],
+    ['detail', '4. İş detayı'], ['pay', '5. Ödeme'], ['vehicles', 'Araçlar'],
+    ['customers', 'Müşteriler'], ['parts', 'Parçalarım'], ['reports', 'Raporlar'],
+    ['devices', 'Cihazlar & QR'], ['updates', 'Güncelleme & Plaka Okuma']
   ]
 };
 
-let DEV = 'phone', SCR = 'home';
-const STORE_KEY = 'dukkanpro-enduser-feedback-v1';
-let FB = {};
-try { FB = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch {}
-const fbKey = () => `${DEV}:${SCR}`;
-const devLabel = () => DEV === 'phone' ? 'Telefon' : DEV === 'tablet' ? 'Tablet' : 'Masaüstü';
-const scrLabel = () => (SCREENS[DEV].find(x => x[0] === SCR) || ['', SCR])[1];
+let DEV = 'phone', SCR = 'connect', MODE = 'use', ANIM = 'fade';
+let openPinIdx = null;
+const STORE_KEY = 'dukkanpro-prototype-v2';
+let STATE = { reviewer: '', screens: {}, pins: {} };
+try { const s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); if (s && s.screens) STATE = s; } catch {}
+const saveState = () => localStorage.setItem(STORE_KEY, JSON.stringify(STATE));
+const curKey = () => `${DEV}:${SCR}`;
+const devName = (d = DEV) => d === 'phone' ? 'Telefon' : d === 'tablet' ? 'Tablet' : 'Masaüstü';
+const scrName = (d = DEV, s = SCR) => (SCREENS[d].find(x => x[0] === s) || ['', s])[1];
 
-function go(scr, dev = DEV) { DEV = dev; SCR = scr; render(); }
-function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
+function go(scr, dir = 'fwd', dev = DEV) {
+  DEV = dev; SCR = scr; ANIM = dir; openPinIdx = null;
+  render();
+}
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2300); }
 
 function renderPhone() {
   const j = curJob(), tot = totalOf(j), left = Math.max(0, tot - j.paid);
+  if (SCR === 'connect') return `<div class="app-pad" style="justify-content:center">
+    <div style="text-align:center;margin-bottom:10px">
+      <div style="width:68px;height:68px;border-radius:20px;background:var(--blue);color:#fff;font-size:28px;font-weight:800;display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 12px 26px rgba(37,99,235,.35)">DP</div>
+      <h1 class="h1">Dükkan<span style="color:var(--blue)">Pro</span></h1>
+      <p class="muted">Dükkân sunucusuna bağlan</p>
+    </div>
+    <div class="card" style="background:var(--successSoft);border-color:#86EFAC">
+      <div class="row-b"><b>✓ Dükkân sunucusu bulundu</b><span class="badge b-green">Yerel ağ</span></div>
+      <div class="muted" style="margin-top:4px;color:var(--success)">192.168.1.10:8080 · Güvenli bağlantı doğrulandı</div>
+    </div>
+    <button class="btn primary big" onclick="go('users','fwd')">Bağlan ve devam et →</button>
+    <button class="btn full" onclick="toast('QR tarayıcı açıldı — bilgisayar ekranındaki QR okutulur');go('users','fwd')">📷 Bilgisayardaki QR kodla bağla</button>
+  </div>`;
+
+  if (SCR === 'users') return `<div class="app-pad">
+    <div class="row-b"><button class="btn" onclick="go('connect','back')">←</button><span class="badge b-green">● Sunucu bağlı</span></div>
+    <h1 class="h1">Kim kullanıyor?</h1>
+    <p class="muted">Adına dokunup 4 haneli PIN'ini gir.</p>
+    ${DB.users.map(u=>`<div class="card click row-b" style="padding:18px" onclick="DB.signedInUser='${u.name}';DB.pinInput='';go('pin','fwd')">
+      <div class="row"><div style="width:48px;height:48px;border-radius:50%;background:var(--blueSoft);color:var(--blueDark);display:grid;place-items:center;font-weight:800">${u.initials}</div>
+      <div><b style="font-size:18px">${u.name}</b><div class="muted">${u.role}</div></div></div>
+      <span style="font-size:20px;color:var(--muted)">›</span>
+    </div>`).join('')}
+  </div>`;
+
+  if (SCR === 'pin') return `<div class="app-pad" style="justify-content:space-between">
+    <div class="row"><button class="btn" onclick="go('users','back')">←</button><h2 class="h2">${DB.signedInUser}</h2></div>
+    <div style="text-align:center">
+      <div class="muted">4 haneli PIN gir (demo: herhangi 4 rakam)</div>
+      <div class="pin-dots">${[0,1,2,3].map(i=>`<span class="pin-dot ${DB.pinInput.length>i?'fill':''}"></span>`).join('')}</div>
+    </div>
+    <div class="keypad">
+      ${['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>k?`<button class="key" onclick="pressPin('${k}')">${k}</button>`:'<div></div>').join('')}
+    </div>
+    <button class="btn" onclick="go('home','fwd')">Hızlı giriş (demo) →</button>
+  </div>`;
+
   if (SCR === 'home') return `<div class="app-pad">
-    <div class="row-b"><div style="font-size:24px;font-weight:800">Dükkan<span style="color:var(--blue)">Pro</span></div>
-      <div class="row"><span class="badge ${DB.offlineMode?'b-amber':'b-green'}" style="cursor:pointer" onclick="DB.offlineMode=!DB.offlineMode;render()">● ${DB.offlineMode?'Çevrimdışı':'Bağlı'}</span></div>
+    <div class="row-b">
+      <div style="font-size:24px;font-weight:800">Dükkan<span style="color:var(--blue)">Pro</span></div>
+      <div class="row">
+        <span class="badge ${DB.offlineMode?'b-amber':'b-green'}" style="cursor:pointer" onclick="DB.offlineMode=!DB.offlineMode;render()">● ${DB.offlineMode?'Çevrimdışı':'Bağlı'}</span>
+        <button class="btn" style="min-height:42px;padding:6px 12px" onclick="go('settings','fwd')">⚙</button>
+      </div>
     </div>
     ${DB.offlineMode?'<div class="offline-bar" style="border-radius:12px">⚠ İnternet yok · değişiklikler telefonda saklanır</div>':''}
     <div class="row-b"><span class="h2">Açık işler</span><span class="muted">${DB.jobs.length} araç</span></div>
-    ${DB.jobs.slice(0,2).map(x=>`<div class="card click" onclick="DB.activeJobId=${x.id};go('work')">
+    ${DB.jobs.slice(0,2).map(x=>`<div class="card click" onclick="DB.activeJobId=${x.id};go('work','fwd')">
       <div class="row-b">${plateHtml(x.plate)}<span class="badge ${stBadge(x.status)}">${x.status}</span></div>
       <div class="row-b" style="margin-top:8px"><span class="muted">${x.complaint}</span><b>${money(totalOf(x))}</b></div>
     </div>`).join('')}
     <div class="grid2">
-      <button class="btn" onclick="go('plate')">🔍 Ara</button>
-      <button class="btn" onclick="go('stock')">📦 Parçalarım</button>
+      <button class="btn" onclick="go('plate','fwd')">🔍 Ara</button>
+      <button class="btn" onclick="go('stock','fwd')">📦 Parçalarım</button>
     </div>
-    <button class="big-hero" onclick="go('scan')"><div class="cam">📷</div><b>Araç geldi</b><span>Plakayı kameraya göster</span></button>
+    <div style="flex:1"></div>
+    <button class="big-hero" onclick="go('scan','fwd')"><div class="cam">📷</div><b>Araç geldi</b><span>Plakayı kameraya göster</span></button>
   </div>`;
 
-  if (SCR === 'scan') return `<div class="app-pad" style="background:#0B1220;color:#fff;min-height:780px;justify-content:space-between">
-    <div class="row-b"><button class="btn" style="background:#1E293B;color:#fff;border-color:#334155" onclick="go('home')">← Geri</button><span class="badge b-blue">Canlı tarama</span><button class="btn" style="background:#1E293B;color:#fff;border-color:#334155" onclick="toast('Flaş açıldı 🔦')">🔦</button></div>
-    <div style="text-align:center;padding:30px 10px">
-      <div style="border:3px dashed #60A5FA;border-radius:18px;padding:36px 16px;margin-bottom:16px">
-        <div style="font-size:14px;color:#93C5FD;margin-bottom:10px">Plakayı çerçeveye tut — kendiliğinden okur</div>
-        ${plateHtml('34 TRN 153')}
+  if (SCR === 'scan') return `<div class="app-pad" style="background:#0B1220;color:#fff;justify-content:space-between">
+    <div class="row-b">
+      <button class="btn" style="background:#1E293B;color:#fff;border-color:#334155" onclick="go('home','back')">← Geri</button>
+      <div class="seg" style="background:#1E293B">${['Plaka','Şase','Ruhsat'].map(t=>`<button class="${DB.scanTab===t?'on':''}" style="padding:5px 10px;font-size:12px" onclick="DB.scanTab='${t}';render()">${t}</button>`).join('')}</div>
+      <button class="btn" style="background:#1E293B;color:#fff;border-color:#334155" onclick="toast('Flaş açıldı 🔦')">🔦</button>
+    </div>
+    <div class="scan-box" style="text-align:center">
+      <div class="scan-beam"></div>
+      <div style="font-size:14px;color:#93C5FD;margin-bottom:14px">${DB.scanTab} çerçeveye tut — kendiliğinden okur</div>
+      <div style="margin:12px 0">${DB.scanTab==='Plaka'?plateHtml('34 TRM 153'):`<span style="font:700 18px 'Roboto Mono',monospace;background:#1E293B;padding:8px 14px;border-radius:10px;color:#fff">ZFA35600006R12345</span>`}</div>
+      <div style="margin-top:18px;display:flex;flex-direction:column;gap:8px">
+        <button class="btn money full" onclick="DB.draftPlate='34 TRM 153';DB.ocrReadPlate='34 TRM 153';go('found','fwd')">✓ Kamera okudu (34 TRM 153)</button>
+        <button class="btn full" style="background:#1E293B;color:#fff;border-color:#475569" onclick="DB.draftPlate='34 TRN 153';DB.activeJobId=1042;go('vehicle','fwd')">✓ Kayıtlı araç okudu (34 TRN 153)</button>
       </div>
-      <button class="btn money full" onclick="DB.activeJobId=1042;toast('Plaka okundu: 34 TRN 153');go('work')">✓ Örnek plaka okundu simüle et</button>
     </div>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <button class="btn big" style="background:#fff;color:var(--ink)" onclick="go('plate')">⌨ Elle yaz</button>
-    </div>
+    <button class="btn big" style="background:#fff;color:var(--ink)" onclick="go('plate','fwd')">⌨ Elle yaz</button>
+  </div>`;
+
+  if (SCR === 'found') return `<div class="app-pad" style="justify-content:center;text-align:center">
+    <div style="color:var(--green);font-weight:800;font-size:20px">✓ Plaka okundu</div>
+    <div style="margin:12px 0;transform:scale(1.25)">${plateHtml(DB.draftPlate)}</div>
+    <p class="muted">Doğruysa hemen açılır; yanlış harf varsa aşağıdan düzelt (düzeltmen plaka okuyucuyu iyileştirir).</p>
+    <button class="btn primary big" onclick="go('newveh','fwd')">Doğru, devam et →</button>
+    <button class="btn full" onclick="go('plate','fwd')">✎ Yanlış harf var, düzelt</button>
   </div>`;
 
   if (SCR === 'plate') return `<div class="app-pad">
-    <div class="row"><button class="btn" onclick="go('home')">←</button><h2 class="h2">Plakayı yaz</h2></div>
-    <p class="muted">Kamera okuyamadıysa veya elle aramak istiyorsan plakayı yaz.</p>
+    <div class="row"><button class="btn" onclick="go('home','back')">←</button><h2 class="h2">Plakayı yaz</h2></div>
+    <p class="muted">Kamera okuyamadıysa veya yanlış harf varsa buradan düzelt.</p>
     <div><label class="lbl">Plaka</label><input class="inp" style="font-size:28px;font-family:'Roboto Mono',monospace;text-transform:uppercase" value="${DB.draftPlate}" oninput="DB.draftPlate=this.value.toUpperCase()"></div>
-    <button class="btn full" onclick="go('scan')">📷 Kameraya dön</button>
-    <div class="grid2"><button class="btn" onclick="toast('Şase tarama açıldı')">Şase ile ekle</button><button class="btn" onclick="toast('Ruhsat tarama açıldı')">Ruhsat ile ekle</button></div>
+    <button class="btn full" onclick="go('scan','back')">📷 Kameraya dön</button>
+    <div class="grid2"><button class="btn" onclick="DB.scanTab='Şase';go('scan','fwd')">Şase ile ekle</button><button class="btn" onclick="DB.scanTab='Ruhsat';go('scan','fwd')">Ruhsat ile ekle</button></div>
     <div style="flex:1"></div>
-    <button class="btn primary big" onclick="go('newveh')">Devam →</button>
+    <button class="btn primary big" onclick="confirmPlate()">Devam →</button>
+  </div>`;
+
+  if (SCR === 'vehicle') return `<div class="app-pad">
+    <div class="row"><button class="btn" onclick="go('home','back')">←</button><h2 class="h2">Kayıtlı araç</h2></div>
+    <div class="card">
+      <div class="row-b">${plateHtml(j.plate)}<span class="badge b-green">Kayıtlı</span></div>
+      <div style="font-weight:800;font-size:19px;margin-top:8px">${j.car}</div>
+      <div class="muted">Şase: ${j.vin} · ${j.km} km</div>
+      <div class="muted" style="margin-top:4px">Sahibi: <b>${j.customer}</b> · ${j.phone}</div>
+    </div>
+    <div class="grid2"><button class="btn" onclick="go('stock','fwd')">📦 Uyan parçalar</button><button class="btn" onclick="go('work','fwd')">🔧 Açık işe git</button></div>
+    <div class="card"><b style="display:block;margin-bottom:6px">Son işler</b><div class="muted">14 Ağu 2026 · 130.000 km bakım · 3.400 ₺</div></div>
+    <div style="flex:1"></div>
+    <button class="btn primary big" onclick="go('complaint','fwd')">+ Yeni iş aç</button>
   </div>`;
 
   if (SCR === 'newveh') return `<div class="app-pad">
-    <div class="row"><button class="btn" onclick="go('plate')">←</button><h2 class="h2">İlk kez geliyor</h2></div>
+    <div class="row"><button class="btn" onclick="go('plate','back')">←</button><h2 class="h2">İlk kez geliyor</h2></div>
     <div>${plateHtml(DB.draftPlate || '34 YEN 456')}</div>
     <div><label class="lbl">Müşterinin adı</label><input class="inp" value="Saha Deneme"></div>
     <div><label class="lbl">Telefonu</label><input class="inp" value="0532 000 55 66"></div>
     <div><label class="lbl">Marka ve model <span class="muted">(istersen)</span></label><input class="inp" placeholder="örn. Fiat Egea"></div>
     <div style="flex:1"></div>
-    <button class="btn primary big" onclick="go('complaint')">Kaydet ve devam et →</button>
+    <button class="btn primary big" onclick="go('complaint','fwd')">Kaydet ve devam et →</button>
   </div>`;
 
   if (SCR === 'complaint') {
     const presets = ['Yağ bakımı', 'Fren sesi var', 'Lastik', 'Çalışmıyor', 'Motor ışığı yandı', 'Muayene'];
     return `<div class="app-pad">
-      <div class="row"><button class="btn" onclick="go('newveh')">←</button><h2 class="h2">Ne şikayeti var?</h2></div>
+      <div class="row"><button class="btn" onclick="go('newveh','back')">←</button><h2 class="h2">Ne şikayeti var?</h2></div>
       <div>${plateHtml(DB.draftPlate || '34 YEN 456')}</div>
       <div class="chips">${presets.map(p=>`<button class="chip ${DB.draftComplaints.includes(p)?'on':''}" onclick="toggleComp('${p}')">${DB.draftComplaints.includes(p)?'✓ ':''}${p}</button>`).join('')}</div>
-      <input class="inp" placeholder="Başka şikayet yaz veya sesle söyle…">
+      <div class="row"><input class="inp" placeholder="Başka şikayet yaz veya sesle söyle…"><button class="mic-btn ${DB.micListening?'on':''}" onclick="DB.micListening=!DB.micListening;toast(DB.micListening?'Dinliyor… 🎙️':'Durduruldu');render()">🎙️</button></div>
       <div style="flex:1"></div>
-      <button class="btn primary big" onclick="createMockJob()">İşi başlat</button>
+      <button class="btn primary big" onclick="createMockJob('phone')">İşi başlat</button>
     </div>`;
   }
 
   if (SCR === 'work') return `<div class="app-pad">
-    <div class="row-b"><button class="btn" onclick="go('home')">←</button><div class="row"><button class="btn" onclick="toast('Fotoğraf eklendi 📷')">Foto</button><button class="btn" onclick="toast('Servis fişi PDF hazır 📄')">Fiş</button></div></div>
+    <div class="row-b"><button class="btn" onclick="go('home','back')">←</button><div class="row"><button class="btn" onclick="curJob().photos++;toast('Fotoğraf eklendi 📷');render()">Foto (${j.photos})</button><button class="btn" onclick="go('details','fwd')">+ Detay</button></div></div>
     <div class="card">
-      <div class="row-b"><span class="badge ${stBadge(j.status)}">${j.status}</span><span class="muted">${j.km} km</span></div>
+      <div class="row-b"><span class="badge ${stBadge(j.status)}">${j.status}</span><span class="muted">${j.km} km · ${j.loc}</span></div>
       <div style="margin:8px 0">${plateHtml(j.plate)}</div>
       <div style="font-weight:700">${j.car}</div>
       <div class="muted">${j.customer} · Şikayet: ${j.complaint}</div>
     </div>
-    <div class="row-b"><b>Yapılanlar (${j.items.length})</b><b style="font-size:24px">${money(tot)}</b></div>
+    <div class="row-b"><b>Yapılanlar (${j.items.length})</b><b style="font-size:26px">${money(tot)}</b></div>
     ${j.items.map(it=>`<div class="card row-b"><div><b>${it.name}</b><div class="muted">${it.meta}</div></div><b>${money(it.price)}</b></div>`).join('')}
-    <button class="btn full" style="border-color:var(--blue);color:var(--blueDark)" onclick="go('additem')">+ İş / parça ekle</button>
+    <button class="btn full" style="border-color:var(--blue);color:var(--blueDark)" onclick="go('additem','fwd')">+ İş / parça ekle</button>
     <div class="grid2">
       <button class="btn" onclick="curJob().status='Tamirde';toast('Durum: Tamirde');render()">Tamire başla</button>
       <button class="btn" onclick="curJob().status='Parça bekliyor';toast('Durum: Parça bekliyor');render()">Parça bekliyor</button>
     </div>
-    <button class="btn money big" onclick="go('pay')">İş bitti, para al →</button>
+    <button class="btn money big" onclick="go('pay','fwd')">İş bitti, para al →</button>
   </div>`;
 
   if (SCR === 'additem') {
     const tiles = [['Balata', 1250], ['Yağ değişimi', 1800], ['Filtre', 450], ['Akü', 3200], ['Lastik', 1600], ['İşçilik', 1000]];
     return `<div class="app-pad">
-      <div class="row"><button class="btn" onclick="go('work')">←</button><h2 class="h2">Ne yapıldı?</h2></div>
+      <div class="row"><button class="btn" onclick="go('work','back')">←</button><h2 class="h2">Ne yapıldı?</h2></div>
       <div class="grid2">${tiles.map(([nm, pr])=>`<button class="chip ${DB.draftItemName===nm?'on':''}" style="border-radius:16px;min-height:60px" onclick="DB.draftItemName='${nm}';DB.draftItemPrice='${pr}';render()">${nm}</button>`).join('')}</div>
       <div><label class="lbl">Fiyatı (₺)</label><input class="inp" style="font-size:30px;font-weight:800" value="${DB.draftItemPrice}" oninput="DB.draftItemPrice=this.value"></div>
+      <div class="chips">${['500','1000','1500','2500'].map(v=>`<button class="chip" style="min-height:40px;padding:6px 12px" onclick="DB.draftItemPrice='${v}';render()">${v} ₺</button>`).join('')}</div>
       <div style="flex:1"></div>
-      <button class="btn primary big" onclick="addMockItem()">Ekle</button>
+      <button class="btn primary big" onclick="addMockItem('phone')">Ekle</button>
     </div>`;
   }
 
+  if (SCR === 'details') return `<div class="app-pad">
+    <div class="row"><button class="btn" onclick="go('work','back')">←</button><h2 class="h2">Detay ekle</h2></div>
+    <div class="card"><label class="lbl">Kilometre</label><input class="inp" value="${j.km}" oninput="curJob().km=this.value"></div>
+    <div class="card"><label class="lbl">Araç nerede?</label><div class="chips">${['Lift 1','Lift 2','Lift 3','Bahçe','Dışarıda'].map(l=>`<button class="chip ${j.loc===l?'on':''}" onclick="curJob().loc='${l}';render()">${l}</button>`).join('')}</div></div>
+    <div style="flex:1"></div>
+    <button class="btn primary big" onclick="toast('Detaylar kaydedildi ✓');go('work','back')">Kaydet ve dön</button>
+  </div>`;
+
   if (SCR === 'pay') return `<div class="app-pad">
-    <div class="row"><button class="btn" onclick="go('work')">←</button><h2 class="h2">Ödeme al</h2></div>
+    <div class="row"><button class="btn" onclick="go('work','back')">←</button><h2 class="h2">Ödeme al</h2></div>
     <div class="card" style="text-align:center;padding:22px">
       <div class="muted">${j.customer}'dan alınacak</div>
       <div style="font-size:46px;font-weight:800;margin:6px 0">${money(left)}</div>
@@ -320,82 +483,92 @@ function renderPhone() {
     </div>
     <div class="grid3">${['Nakit','Kart','Havale'].map(m=>`<button class="btn ${DB.draftPayMethod===m?'dark':''}" onclick="DB.draftPayMethod='${m}';render()">${m}</button>`).join('')}</div>
     <div class="muted" style="text-align:center">${DB.draftPayMethod} aldım olarak kaydedilir.</div>
-    <button class="btn money big" onclick="curJob().paid=totalOf(curJob());curJob().status='Teslim edildi';go('done')">✓ Parayı aldım</button>
-    <button class="btn full" onclick="curJob().status='Teslim edildi';toast('Borç olarak kaydedildi');go('done')">Sonra ödeyecek (veresiye)</button>
+    <div style="flex:1"></div>
+    <button class="btn money big" onclick="curJob().paid=totalOf(curJob());curJob().status='Teslim edildi';go('done','fwd')">✓ Parayı aldım</button>
+    <button class="btn full" onclick="curJob().status='Teslim edildi';toast('Borç olarak kaydedildi');go('done','fwd')">Sonra ödeyecek (veresiye)</button>
   </div>`;
 
   if (SCR === 'done') return `<div class="app-pad" style="justify-content:center;text-align:center">
-    <div style="font-size:64px">✅</div>
+    <svg class="check-svg" width="84" height="84" viewBox="0 0 84 84" style="margin:0 auto"><circle cx="42" cy="42" r="38" fill="#DCF3E3"/><path d="M25 43 L37 55 L59 31" fill="none" stroke="#15803D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h1 class="h1">Teslim edildi</h1>
     <div style="margin:8px 0">${plateHtml(j.plate)}</div>
     <p class="muted">${j.paid >= tot ? 'Hepsi ödendi (' + money(tot) + ')' : 'Kalan borç: ' + money(tot - j.paid)}</p>
     <button class="btn full" onclick="toast('WhatsApp mesajı hazırlandı 💬')">💬 Müşteriye haber ver</button>
     <button class="btn full" onclick="toast('Servis fişi paylaşıldı 📄')">📄 Fişi paylaş</button>
-    <button class="btn primary big" onclick="go('home')">Ana ekrana dön</button>
+    <button class="btn primary big" onclick="go('home','back')">Ana ekrana dön</button>
   </div>`;
 
   if (SCR === 'stock') return `<div class="app-pad">
-    <div class="row"><button class="btn" onclick="go('home')">←</button><h2 class="h2">Parçalarım</h2></div>
+    <div class="row"><button class="btn" onclick="go('home','back')">←</button><h2 class="h2">Parçalarım</h2></div>
     ${DB.parts.map(p=>`<div class="card row-b">
       <div><b>${p.name}</b><div class="muted">${p.brand}</div></div>
-      <div class="row">
-        <button class="btn" style="min-height:42px;padding:6px 12px" onclick="chStock(${p.id},-1)">−</button>
-        <b style="min-width:28px;text-align:center">${p.qty}</b>
-        <button class="btn primary" style="min-height:42px;padding:6px 12px" onclick="chStock(${p.id},1)">+</button>
-      </div>
+      <div class="row"><button class="btn" style="min-height:42px;padding:6px 12px" onclick="chStock(${p.id},-1)">−</button><b style="min-width:26px;text-align:center">${p.qty}</b><button class="btn primary" style="min-height:42px;padding:6px 12px" onclick="chStock(${p.id},1)">+</button></div>
     </div>`).join('')}
+  </div>`;
+
+  if (SCR === 'settings') return `<div class="app-pad">
+    <div class="row"><button class="btn" onclick="go('home','back')">←</button><h2 class="h2">Ayarlar</h2></div>
+    <div class="card"><b>${DB.signedInUser}</b><div class="muted">Dükkân sunucusu: 192.168.1.10:8080 · v1.4.0</div></div>
+    <button class="btn full" onclick="toast('Dükkân sunucusunda yeni sürüm yok (v1.4.0 güncel)')">⬇ Güncelleme kontrol et (dükkân ağı)</button>
+    <button class="btn full" onclick="toast('PIN değiştirme açıldı')">🔒 PIN değiştir</button>
+    <div style="flex:1"></div>
+    <button class="btn danger full" onclick="go('users','back')">Çıkış yap</button>
   </div>`;
   return '';
 }
 
 function renderTablet() {
   const j = curJob(), tot = totalOf(j);
-  const rail = (active) => `<div class="t-rail">
-    <div class="logo">DP</div>
-    ${[['jobs','🔧','İşler'],['vehicles','🚗','Araçlar'],['parts','📦','Parçalar'],['offline','📡','Çevrimdışı']].map(([id,ic,lb])=>`<button class="t-nav ${active===id?'on':''}" onclick="go('${id}')"><span style="font-size:20px">${ic}</span>${lb}</button>`).join('')}
+  if (SCR === 'login') return `<div style="min-height:670px;display:grid;place-items:center;padding:30px">
+    <div class="card" style="width:760px;max-width:100%;display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:28px">
+      <div>
+        <div style="font-size:26px;font-weight:800;margin-bottom:8px">Dükkan<span style="color:var(--blue)">Pro</span> Tablet</div>
+        <p class="muted" style="margin-bottom:16px">Atölye tableti · Kim kullanıyor?</p>
+        ${DB.users.map(u=>`<div class="card click ${DB.signedInUser===u.name?'sel':''}" style="margin-bottom:10px" onclick="DB.signedInUser='${u.name}';render()"><b>${u.name}</b><div class="muted">${u.role}</div></div>`).join('')}
+      </div>
+      <div style="text-align:center">
+        <b style="font-size:18px">${DB.signedInUser} · PIN</b>
+        <div class="pin-dots">${[0,1,2,3].map(i=>`<span class="pin-dot ${DB.pinInput.length>i?'fill':''}"></span>`).join('')}</div>
+        <div class="keypad">${['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>k?`<button class="key" style="height:54px" onclick="pressPin('${k}','tablet')">${k}</button>`:'<div></div>').join('')}</div>
+        <button class="btn primary full" style="margin-top:12px" onclick="go('jobs','fwd')">Hızlı giriş →</button>
+      </div>
+    </div>
   </div>`;
 
+  const rail = (active) => `<div class="t-rail">
+    <div class="logo">DP</div>
+    ${[['jobs','🔧','İşler'],['vehicles','🚗','Araçlar'],['parts','📦','Parçalar'],['offline','📡','Çevrimdışı'],['login','🚪','Çıkış']].map(([id,ic,lb])=>`<button class="t-nav ${active===id?'on':''}" onclick="go('${id}','fade')"><span style="font-size:20px">${ic}</span>${lb}</button>`).join('')}
+  </div>`;
   const top = (title, cta) => `${SCR==='offline'?'<div class="offline-bar">⚠ İnternet yok · 2 değişiklik gönderilmeyi bekliyor</div>':''}
     <div class="t-top"><h2 class="h2">${title}</h2><div class="row"><span class="badge ${SCR==='offline'?'b-amber':'b-green'}">${SCR==='offline'?'Çevrimdışı':'● Bağlı'}</span>${cta||''}</div></div>`;
 
-  if (SCR === 'jobs' || SCR === 'offline' || SCR === 'newjob' || SCR === 'additem' || SCR === 'pay') {
-    const drawer = SCR === 'newjob' ? `<div class="card" style="border:2px solid var(--blue)">
-      <div class="row-b"><h2 class="h2">Yeni araç ve iş</h2><button class="btn" onclick="go('jobs')">✕</button></div>
-      <div class="grid2" style="margin:12px 0">
-        <div><label class="lbl">Plaka</label><input class="inp" value="${DB.draftPlate}" oninput="DB.draftPlate=this.value.toUpperCase()"></div>
-        <div><label class="lbl">Telefon</label><input class="inp" value="0532 000 55 66"></div>
-      </div>
+  if (['jobs','offline','newjob','additem','pay'].includes(SCR)) {
+    const overlay = SCR === 'newjob' ? `<div class="t-overlay"><div class="t-drawer drawer-anim">
+      <div class="row-b"><h2 class="h2">Yeni araç ve iş</h2><button class="btn" onclick="go('jobs','back')">✕</button></div>
+      <div class="grid2"><div><label class="lbl">Plaka</label><input class="inp" value="${DB.draftPlate}" oninput="DB.draftPlate=this.value.toUpperCase()"></div><div><label class="lbl">Telefon</label><input class="inp" value="0532 000 55 66"></div></div>
       <label class="lbl">Şikayet</label>
-      <div class="chips" style="margin-bottom:12px">${['Yağ bakımı','Fren sesi var','Lastik','Çalışmıyor','Motor ışığı'].map(p=>`<button class="chip ${DB.draftComplaints.includes(p)?'on':''}" onclick="toggleComp('${p}')">${p}</button>`).join('')}</div>
-      <input class="inp" placeholder="Başka şikayet yaz…" style="margin-bottom:12px">
-      <button class="btn primary full" onclick="createMockJob('tablet')">İşi başlat</button>
-    </div>` : SCR === 'additem' ? `<div class="card" style="border:2px solid var(--blue)">
-      <div class="row-b"><h2 class="h2">İş / parça ekle</h2><button class="btn" onclick="go('detail')">✕</button></div>
-      <input class="inp" placeholder="Parça veya iş adı ara / yaz…" value="${DB.draftItemName}" oninput="DB.draftItemName=this.value" style="margin:10px 0">
-      <div class="chips" style="margin-bottom:10px">${['Balata','Yağ değişimi','Filtre','Akü','İşçilik'].map(n=>`<button class="chip ${DB.draftItemName===n?'on':''}" onclick="DB.draftItemName='${n}';render()">${n}</button>`).join('')}</div>
-      <input class="inp" style="font-size:26px;font-weight:800;margin-bottom:10px" value="${DB.draftItemPrice}" oninput="DB.draftItemPrice=this.value">
-      <div class="grid3" style="margin-bottom:10px">${['1','2','3','4','5','6','7','8','9','00','0','⌫'].map(k=>`<button class="btn" onclick="padKey('${k}')">${k}</button>`).join('')}</div>
+      <div class="chips">${['Yağ bakımı','Fren sesi var','Lastik','Çalışmıyor','Motor ışığı'].map(p=>`<button class="chip ${DB.draftComplaints.includes(p)?'on':''}" onclick="toggleComp('${p}')">${p}</button>`).join('')}</div>
+      <input class="inp" placeholder="Başka şikayet yaz…">
+      <div style="flex:1"></div>
+      <button class="btn primary big" onclick="createMockJob('tablet')">İşi başlat</button>
+    </div></div>` : SCR === 'additem' ? `<div class="t-overlay"><div class="t-drawer drawer-anim">
+      <div class="row-b"><h2 class="h2">İş / parça ekle</h2><button class="btn" onclick="go('detail','back')">✕</button></div>
+      <input class="inp" placeholder="Parça veya iş adı ara / yaz…" value="${DB.draftItemName}" oninput="DB.draftItemName=this.value">
+      <div class="chips">${['Balata','Yağ değişimi','Filtre','Akü','İşçilik'].map(n=>`<button class="chip ${DB.draftItemName===n?'on':''}" onclick="DB.draftItemName='${n}';render()">${n}</button>`).join('')}</div>
+      <input class="inp" style="font-size:28px;font-weight:800" value="${DB.draftItemPrice}" oninput="DB.draftItemPrice=this.value">
+      <div class="grid3">${['1','2','3','4','5','6','7','8','9','00','0','⌫'].map(k=>`<button class="key" style="height:54px" onclick="padKey('${k}')">${k}</button>`).join('')}</div>
       <button class="btn primary full" onclick="addMockItem('tablet')">Ekle</button>
-    </div>` : SCR === 'pay' ? `<div class="card" style="border:2px solid var(--green)">
-      <div class="row-b"><h2 class="h2">Ödeme ve teslim</h2><button class="btn" onclick="go('detail')">✕</button></div>
-      <div style="margin:12px 0">${plateHtml(j.plate)}</div>
-      <div style="font-size:36px;font-weight:800;margin:8px 0">${money(tot)}</div>
-      <div class="grid3" style="margin:12px 0">${['Nakit','Kart','Havale'].map(m=>`<button class="btn ${DB.draftPayMethod===m?'dark':''}" onclick="DB.draftPayMethod='${m}';render()">${m}</button>`).join('')}</div>
-      <button class="btn money full" onclick="curJob().paid=totalOf(curJob());curJob().status='Teslim edildi';toast('Ödeme alındı ve teslim edildi ✓');go('jobs')">✓ Parayı aldım, teslim et</button>
-    </div>` : `<div class="card">
-      <div class="row-b">${plateHtml(j.plate)}<div class="row"><button class="btn" onclick="go('detail')">Detayı aç</button><b style="font-size:26px">${money(tot)}</b></div></div>
-      <p class="muted" style="margin:8px 0">${j.car} · ${j.customer} · ${j.phone}</p>
-      <div class="card" style="background:var(--ground);margin:10px 0"><b>Şikayet:</b> ${j.complaint}</div>
-      ${j.items.map(it=>`<div class="row-b" style="padding:8px 0;border-bottom:1px solid var(--line)"><span><b>${it.name}</b> <span class="muted">${it.meta}</span></span><b>${money(it.price)}</b></div>`).join('')}
-      <div class="row" style="margin-top:14px;flex-wrap:wrap">
-        <button class="btn" onclick="go('additem')">+ İş / parça ekle</button>
-        <button class="btn" onclick="toast('Fiş hazır 📄')">Fiş</button>
-        <button class="btn money" style="margin-left:auto" onclick="go('pay')">✓ İş bitti, para al</button>
-      </div>
-    </div>`;
+    </div></div>` : SCR === 'pay' ? `<div class="t-overlay"><div class="t-drawer drawer-anim">
+      <div class="row-b"><h2 class="h2">Ödeme ve teslim</h2><button class="btn" onclick="go('detail','back')">✕</button></div>
+      <div>${plateHtml(j.plate)}</div>
+      <div style="font-size:40px;font-weight:800">${money(tot)}</div>
+      <div class="grid3">${['Nakit','Kart','Havale'].map(m=>`<button class="btn ${DB.draftPayMethod===m?'dark':''}" onclick="DB.draftPayMethod='${m}';render()">${m}</button>`).join('')}</div>
+      <div style="flex:1"></div>
+      <button class="btn money big" onclick="curJob().paid=totalOf(curJob());curJob().status='Teslim edildi';toast('Ödeme alındı ve teslim edildi ✓');go('jobs','back')">✓ Parayı aldım, teslim et</button>
+    </div></div>` : '';
 
     return `<div class="t-shell">${rail(SCR==='offline'?'offline':'jobs')}<div class="t-main">
-      ${top('İş emirleri', `<button class="btn primary" onclick="go('newjob')">+ Araç geldi</button>`)}
+      ${top('İş emirleri', `<button class="btn primary" onclick="go('newjob','fwd')">+ Araç geldi</button>`)}
       <div class="t-split">
         <div style="display:flex;flex-direction:column;gap:10px">
           ${DB.jobs.map(x=>`<div class="card click ${x.id===j.id?'sel':''}" onclick="DB.activeJobId=${x.id};render()">
@@ -403,39 +576,46 @@ function renderTablet() {
             <div class="row-b" style="margin-top:8px"><span class="muted">${x.complaint}</span><span class="badge ${stBadge(x.status)}">${x.status}</span></div>
           </div>`).join('')}
         </div>
-        ${drawer}
+        <div class="card" style="display:flex;flex-direction:column;gap:10px">
+          <div class="row-b">${plateHtml(j.plate)}<div class="row"><button class="btn" onclick="go('detail','fwd')">Detayı aç</button><b style="font-size:26px">${money(tot)}</b></div></div>
+          <div class="muted">${j.car} · ${j.customer} · ${j.phone}</div>
+          <div class="card" style="background:var(--ground)"><b>Şikayet:</b> ${j.complaint}</div>
+          ${j.items.map(it=>`<div class="row-b" style="padding:8px 0;border-bottom:1px solid var(--line)"><span><b>${it.name}</b> <span class="muted">${it.meta}</span></span><b>${money(it.price)}</b></div>`).join('')}
+          <div style="flex:1"></div>
+          <div class="row"><button class="btn" onclick="go('additem','fwd')">+ İş / parça ekle</button><button class="btn money" style="margin-left:auto" onclick="go('pay','fwd')">✓ İş bitti, para al</button></div>
+        </div>
       </div>
+      ${overlay}
     </div></div>`;
   }
 
   if (SCR === 'detail') return `<div class="t-shell">${rail('jobs')}<div class="t-main">
-    ${top('← İş emri #' + j.id, `<button class="btn" onclick="go('jobs')">Listeye dön</button><button class="btn primary" onclick="go('additem')">+ İş / parça ekle</button>`)}
-    <div style="display:grid;grid-template-columns:1fr 300px;gap:16px;padding:16px">
+    ${top('← İş emri #' + j.id, `<button class="btn" onclick="go('jobs','back')">Listeye dön</button><button class="btn primary" onclick="go('additem','fwd')">+ İş / parça ekle</button>`)}
+    <div style="display:grid;grid-template-columns:1fr 310px;gap:16px;padding:16px">
       <div style="display:flex;flex-direction:column;gap:12px">
         <div class="card"><div class="row-b">${plateHtml(j.plate)}<span class="badge ${stBadge(j.status)}">${j.status}</span></div><div style="margin-top:8px;font-weight:700">${j.car}</div><div class="muted">Şase: ${j.vin} · ${j.customer}</div></div>
         <div class="card"><h3 style="margin:0 0 10px">Yapılan işler (${j.items.length})</h3>${j.items.map(it=>`<div class="row-b" style="padding:8px 0;border-bottom:1px solid var(--line)"><span><b>${it.name}</b></span><b>${money(it.price)}</b></div>`).join('')}</div>
       </div>
       <div class="card" style="display:flex;flex-direction:column;gap:10px">
-        <span class="muted">Toplam</span><div style="font-size:34px;font-weight:800">${money(tot)}</div>
+        <span class="muted">Toplam</span><div style="font-size:36px;font-weight:800">${money(tot)}</div>
         <button class="btn" onclick="toast('WhatsApp hazırlandı 💬')">WhatsApp haber ver</button>
         <button class="btn" onclick="toast('Fiş yazdırıldı 📄')">Fiş yazdır</button>
-        <button class="btn money full" onclick="go('pay')">✓ İş bitti, para al</button>
+        <button class="btn money full" onclick="go('pay','fwd')">✓ İş bitti, para al</button>
       </div>
     </div>
   </div></div>`;
 
   if (SCR === 'vehicles') return `<div class="t-shell">${rail('vehicles')}<div class="t-main">
-    ${top('Araçlar', `<button class="btn primary" onclick="go('newjob')">+ Yeni araç</button>`)}
+    ${top('Araçlar', `<button class="btn primary" onclick="go('newjob','fwd')">+ Yeni araç</button>`)}
     <div class="t-split">
       <div style="display:flex;flex-direction:column;gap:10px">${DB.jobs.map(x=>`<div class="card click ${x.id===j.id?'sel':''}" onclick="DB.activeJobId=${x.id};render()">${plateHtml(x.plate)}<div style="margin-top:6px;font-weight:700">${x.car}</div><div class="muted">${x.customer}</div></div>`).join('')}</div>
-      <div class="card">${plateHtml(j.plate)}<h2 class="h2" style="margin:10px 0 4px">${j.car}</h2><p class="muted">Şase: ${j.vin} · ${j.km} km · Sahibi: ${j.customer}</p><div class="row" style="margin-top:12px"><button class="btn primary" onclick="go('detail')">Açık işe git</button><button class="btn" onclick="go('parts')">Uyan parçalar</button></div></div>
+      <div class="card">${plateHtml(j.plate)}<h2 class="h2" style="margin:10px 0 4px">${j.car}</h2><p class="muted">Şase: ${j.vin} · ${j.km} km · Sahibi: ${j.customer}</p><div class="row" style="margin-top:12px"><button class="btn primary" onclick="go('detail','fwd')">Açık işe git</button><button class="btn" onclick="go('parts','fwd')">Uyan parçalar</button></div></div>
     </div>
   </div></div>`;
 
   if (SCR === 'parts') {
     const p = DB.parts.find(x=>x.id===DB.activePartId) || DB.parts[0];
-    return `<div class="t-shell">${rail('parts')}<div class="t-main">
-      ${top('Parçalarım', '')}
+    return `<div class="t-shell">${rail('parts')}<div class="t-main">${top('Parçalarım', '')}
       <div class="t-split">
         <div style="display:flex;flex-direction:column;gap:10px">${DB.parts.map(x=>`<div class="card click ${x.id===p.id?'sel':''}" onclick="DB.activePartId=${x.id};render()"><b>${x.name}</b><div class="row-b" style="margin-top:6px"><span class="muted">${x.brand}</span><span class="badge ${x.qty<x.min?'b-red':'b-green'}">${x.qty} adet</span></div></div>`).join('')}</div>
         <div class="card"><h2 class="h2">${p.name}</h2><p class="muted">${p.brand} · Tedarikçi: ${p.supplier}</p>
@@ -451,14 +631,24 @@ function renderTablet() {
 
 function renderDesktop() {
   const j = curJob(), tot = totalOf(j);
+  if (SCR === 'login') return `<div style="min-height:710px;display:grid;place-items:center;padding:30px">
+    <div class="card" style="width:440px;padding:32px;text-align:center;display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:28px;font-weight:800">Dükkan<span style="color:var(--blue)">Pro</span></div>
+      <span class="badge b-green" style="margin:0 auto">● Yerel sunucu hazır (localhost:8080)</span>
+      <select class="inp" onchange="DB.signedInUser=this.value">${DB.users.map(u=>`<option ${DB.signedInUser===u.name?'selected':''}>${u.name} (${u.role})</option>`).join('')}</select>
+      <input class="inp" type="password" value="1234" style="text-align:center;font-size:24px;letter-spacing:.3em">
+      <button class="btn primary full" onclick="go('jobs','fwd')">Giriş yap →</button>
+    </div>
+  </div>`;
+
   const nav = `<div class="d-top">
-    <div style="font-weight:800;font-size:20px;margin-right:12px">Dükkan<span style="color:var(--blue)">Pro</span></div>
-    ${[['jobs','İş emirleri'],['vehicles','Araçlar'],['customers','Müşteriler'],['parts','Parçalarım'],['reports','Raporlar'],['devices','Cihazlar & Kurulum'],['updates','Güncelleme & Plaka Okuma']].map(([id,lb])=>`<button class="d-nav ${SCR===id?'on':''}" onclick="go('${id}')">${lb}</button>`).join('')}
-    <span class="badge b-green" style="margin-left:auto">● Sunucu aktif</span>
+    <div style="font-weight:800;font-size:20px;margin-right:10px">Dükkan<span style="color:var(--blue)">Pro</span></div>
+    ${[['jobs','İş emirleri'],['vehicles','Araçlar'],['customers','Müşteriler'],['parts','Parçalarım'],['reports','Raporlar'],['devices','Cihazlar & QR'],['updates','Güncelleme & Plaka Okuma']].map(([id,lb])=>`<button class="d-nav ${SCR===id?'on':''}" onclick="go('${id}','fade')">${lb}</button>`).join('')}
+    <button class="d-nav" style="margin-left:auto" onclick="go('login','back')">🚪 Çıkış</button>
   </div>`;
 
   if (SCR === 'jobs') return `${nav}<div class="d-body">
-    <div class="row-b"><h1 class="h1">İş emirleri</h1><button class="btn primary" onclick="go('newjob')">+ Yeni iş emri</button></div>
+    <div class="row-b"><h1 class="h1">İş emirleri</h1><button class="btn primary" onclick="go('newjob','fwd')">+ Yeni iş emri</button></div>
     <div class="grid4">
       <div class="card"><span class="muted">Açık işler</span><div style="font-size:28px;font-weight:800;color:var(--blue)">${DB.jobs.length}</div></div>
       <div class="card"><span class="muted">Bugün teslim</span><div style="font-size:28px;font-weight:800;color:var(--warn)">2</div></div>
@@ -466,7 +656,7 @@ function renderDesktop() {
       <div class="card"><span class="muted">Bekleyen tutar</span><div style="font-size:28px;font-weight:800">${money(DB.jobs.reduce((s,x)=>s+totalOf(x),0))}</div></div>
     </div>
     <div class="card" style="display:flex;flex-direction:column;gap:8px">
-      ${DB.jobs.map(x=>`<div class="card click row-b" style="background:var(--paper)" onclick="DB.activeJobId=${x.id};go('detail')">
+      ${DB.jobs.map(x=>`<div class="card click row-b" style="background:var(--paper)" onclick="DB.activeJobId=${x.id};go('detail','fwd')">
         <div class="row">${plateHtml(x.plate)}<div><b>${x.car} · ${x.customer}</b><div class="muted">${x.complaint}</div></div></div>
         <div class="row"><span class="muted">${x.due}</span><span class="badge ${stBadge(x.status)}">${x.status}</span><b>${money(totalOf(x))}</b></div>
       </div>`).join('')}
@@ -474,7 +664,7 @@ function renderDesktop() {
   </div>`;
 
   if (SCR === 'newjob') return `${nav}<div class="d-body">
-    <div class="row"><button class="btn" onclick="go('jobs')">← İş emirleri</button><h1 class="h1">Yeni iş emri</h1></div>
+    <div class="row"><button class="btn" onclick="go('jobs','back')">← İş emirleri</button><h1 class="h1">Yeni iş emri</h1></div>
     <div class="d-split-eq">
       <div class="card" style="display:flex;flex-direction:column;gap:12px">
         <h2 class="h2">1. Araç ve müşteri</h2>
@@ -492,7 +682,7 @@ function renderDesktop() {
   </div>`;
 
   if (SCR === 'detail') return `${nav}<div class="d-body">
-    <div class="row-b"><div class="row"><button class="btn" onclick="go('jobs')">← İş emirleri</button>${plateHtml(j.plate)}<h1 class="h1">#${j.id} · ${j.car}</h1></div><span class="badge ${stBadge(j.status)}">${j.status}</span></div>
+    <div class="row-b"><div class="row"><button class="btn" onclick="go('jobs','back')">← İş emirleri</button>${plateHtml(j.plate)}<h1 class="h1">#${j.id} · ${j.car}</h1></div><span class="badge ${stBadge(j.status)}">${j.status}</span></div>
     <div class="d-split">
       <div class="card" style="display:flex;flex-direction:column;gap:10px">
         <div class="row-b"><h2 class="h2">Yapılan işler ve parçalar</h2><button class="btn primary" onclick="curJob().items.push({name:'Hava filtresi',meta:'Parça · 1 adet',price:410});toast('Parça eklendi');render()">+ Parça ekle</button></div>
@@ -500,7 +690,7 @@ function renderDesktop() {
       </div>
       <div class="card" style="display:flex;flex-direction:column;gap:10px">
         <span class="muted">Toplam tutar</span><div style="font-size:36px;font-weight:800">${money(tot)}</div>
-        <button class="btn money full" onclick="go('pay')">✓ Ödeme al</button>
+        <button class="btn money full" onclick="go('pay','fwd')">✓ Ödeme al</button>
         <button class="btn full" onclick="toast('A4 Servis fişi yazdırılıyor 📄')">Fiş yazdır (A4)</button>
         <button class="btn full" onclick="toast('WhatsApp hazırlandı 💬')">Müşteriye haber ver (WhatsApp)</button>
         <button class="btn danger full" onclick="toast('İptal onayı istendi')">İşi iptal et</button>
@@ -509,13 +699,13 @@ function renderDesktop() {
   </div>`;
 
   if (SCR === 'pay') return `${nav}<div class="d-body">
-    <div class="row"><button class="btn" onclick="go('detail')">← İş emri #${j.id}</button><h1 class="h1">Ödeme al</h1></div>
+    <div class="row"><button class="btn" onclick="go('detail','back')">← İş emri #${j.id}</button><h1 class="h1">Ödeme al</h1></div>
     <div class="d-split-eq">
       <div class="card" style="display:flex;flex-direction:column;gap:12px">
         <div>${plateHtml(j.plate)} · <b>${j.customer}</b></div>
         <div class="card" style="background:var(--ground)"><span class="muted">Kalan tutar</span><div style="font-size:38px;font-weight:800">${money(tot)}</div></div>
         <div class="grid3">${['Nakit','Kart','Havale'].map(m=>`<button class="btn ${DB.draftPayMethod===m?'dark':''}" onclick="DB.draftPayMethod='${m}';render()">${m}</button>`).join('')}</div>
-        <button class="btn money full" onclick="curJob().paid=totalOf(curJob());curJob().status='Teslim edildi';toast('Ödeme kaydedildi ✓');go('jobs')">✓ Ödemeyi kaydet ve teslim et</button>
+        <button class="btn money full" onclick="curJob().paid=totalOf(curJob());curJob().status='Teslim edildi';toast('Ödeme kaydedildi ✓');go('jobs','back')">✓ Ödemeyi kaydet ve teslim et</button>
       </div>
       <div class="card"><h2 class="h2" style="margin-bottom:10px">Kalem özeti</h2>${j.items.map(it=>`<div class="row-b" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${it.name}</span><b>${money(it.price)}</b></div>`).join('')}</div>
     </div>
@@ -523,11 +713,11 @@ function renderDesktop() {
 
   if (SCR === 'vehicles') return `${nav}<div class="d-body"><h1 class="h1">Araçlar</h1><div class="d-split-eq">
     <div class="card" style="display:flex;flex-direction:column;gap:8px">${DB.jobs.map(x=>`<div class="card click ${x.id===j.id?'sel':''}" onclick="DB.activeJobId=${x.id};render()">${plateHtml(x.plate)}<div style="margin-top:6px"><b>${x.car}</b> · ${x.customer}</div></div>`).join('')}</div>
-    <div class="card">${plateHtml(j.plate)}<h2 class="h2" style="margin:10px 0">${j.car}</h2><p class="muted">Şase: ${j.vin} · ${j.km} km</p><button class="btn primary" onclick="go('detail')">İş emrine git</button></div>
+    <div class="card">${plateHtml(j.plate)}<h2 class="h2" style="margin:10px 0">${j.car}</h2><p class="muted">Şase: ${j.vin} · ${j.km} km</p><button class="btn primary" onclick="go('detail','fwd')">İş emrine git</button></div>
   </div></div>`;
 
   if (SCR === 'customers') return `${nav}<div class="d-body"><h1 class="h1">Müşteriler</h1><div class="card" style="display:flex;flex-direction:column;gap:10px">
-    ${DB.jobs.map(x=>`<div class="card row-b" style="background:var(--paper)"><div><b>${x.customer}</b><div class="muted">${x.phone} · ${x.plate}</div></div><div class="row"><b style="color:var(--danger)">${money(totalOf(x))}</b><button class="btn money" onclick="DB.activeJobId=${x.id};go('pay')">Ödeme al</button></div></div>`).join('')}
+    ${DB.jobs.map(x=>`<div class="card row-b" style="background:var(--paper)"><div><b>${x.customer}</b><div class="muted">${x.phone} · ${x.plate}</div></div><div class="row"><b style="color:var(--danger)">${money(totalOf(x))}</b><button class="btn money" onclick="DB.activeJobId=${x.id};go('pay','fwd')">Ödeme al</button></div></div>`).join('')}
   </div></div>`;
 
   if (SCR === 'parts') return `${nav}<div class="d-body"><div class="row-b"><h1 class="h1">Parçalarım</h1><button class="btn" onclick="toast('Tedarikçi sipariş listesi hazırlandı')">Sipariş listesi (WhatsApp)</button></div>
@@ -544,7 +734,7 @@ function renderDesktop() {
   </div>`;
 
   if (SCR === 'devices') return `${nav}<div class="d-body">
-    <div class="row-b"><div><h1 class="h1">Cihazlar ve kurulum</h1><span class="muted">Kablo gerekmez: QR okut, cihaz burada belirir; kullanıcı ve çevrimdışı iznini tek tıkla ata.</span></div><button class="btn" onclick="go('updates')">Güncelleme dağıtımı →</button></div>
+    <div class="row-b"><div><h1 class="h1">Cihazlar ve kurulum</h1><span class="muted">Kablo gerekmez: QR okut, cihaz burada belirir; kullanıcı ve çevrimdışı iznini tek tıkla ata.</span></div><button class="btn" onclick="go('updates','fwd')">Güncelleme dağıtımı →</button></div>
     <div class="d-split">
       <div style="display:flex;flex-direction:column;gap:14px">
         ${DB.pendingDevice ? `<div class="card" style="background:var(--blueSoft);border-color:var(--blue)">
@@ -576,7 +766,7 @@ function renderDesktop() {
   </div>`;
 
   if (SCR === 'updates') return `${nav}<div class="d-body">
-    <div class="row"><button class="btn" onclick="go('devices')">← Cihazlar ve kurulum</button><h1 class="h1">Güncelleme dağıtımı ve plaka okuma</h1></div>
+    <div class="row"><button class="btn" onclick="go('devices','back')">← Cihazlar ve kurulum</button><h1 class="h1">Güncelleme dağıtımı ve plaka okuma</h1></div>
     <div class="d-split-eq">
       <div class="card" style="display:flex;flex-direction:column;gap:12px">
         <h2 class="h2">Yeni sürüm → Dükkân ağına dağıtım</h2>
@@ -596,19 +786,36 @@ function renderDesktop() {
   return '';
 }
 
-// Interactive mock actions
+// Interactive app actions
+window.pressPin = (k, target = 'phone') => {
+  if (k === '⌫') DB.pinInput = DB.pinInput.slice(0, -1);
+  else if (DB.pinInput.length < 4) DB.pinInput += k;
+  render();
+  if (DB.pinInput.length === 4) {
+    setTimeout(() => { DB.pinInput = ''; toast(`Hoş geldin, ${DB.signedInUser} ✓`); go(target === 'phone' ? 'home' : 'jobs', 'fwd', target); }, 220);
+  }
+};
+window.confirmPlate = () => {
+  if (DB.ocrReadPlate && DB.draftPlate !== DB.ocrReadPlate) {
+    DB.ocrSamples.unshift({ kind: 'Plaka', ocr: DB.ocrReadPlate, real: DB.draftPlate });
+    toast(`Plaka düzeltmesi kaydedildi ("${DB.ocrReadPlate}" → "${DB.draftPlate}")`);
+  }
+  const match = DB.jobs.find(j => j.plate.replace(/\s+/g, '') === DB.draftPlate.replace(/\s+/g, ''));
+  if (match) { DB.activeJobId = match.id; go('vehicle', 'fwd'); }
+  else go('newveh', 'fwd');
+};
 window.toggleComp = p => { const i = DB.draftComplaints.indexOf(p); if (i >= 0) DB.draftComplaints.splice(i, 1); else DB.draftComplaints.push(p); render(); };
 window.createMockJob = (dev = 'phone') => {
   const id = Math.max(...DB.jobs.map(j => j.id)) + 1;
-  DB.jobs.unshift({ id, plate: DB.draftPlate || '34 YEN 456', car: 'Fiat Egea · 2021', vin: 'ZFA35600009X00001', km: '84.000', customer: 'Saha Deneme', phone: '0532 000 55 66', complaint: DB.draftComplaints.join(', ') || 'Genel kontrol', status: 'Açık', due: 'Bugün 18:00', paid: 0, items: [] });
+  DB.jobs.unshift({ id, plate: DB.draftPlate || '34 YEN 456', car: 'Fiat Egea · 2021', vin: 'ZFA35600009X00001', km: '84.000', loc: 'Lift 1', customer: 'Saha Deneme', phone: '0532 000 55 66', complaint: DB.draftComplaints.join(', ') || 'Genel kontrol', status: 'Açık', due: 'Bugün 18:00', paid: 0, photos: 0, items: [] });
   DB.activeJobId = id; toast('Yeni iş emri #' + id + ' açıldı ✓');
-  go(dev === 'phone' ? 'work' : 'detail', dev);
+  go(dev === 'phone' ? 'work' : 'detail', 'fwd', dev);
 };
 window.addMockItem = (dev = 'phone') => {
   const pr = parseInt(String(DB.draftItemPrice).replace(/\D/g, ''), 10) || 1000;
   curJob().items.push({ name: DB.draftItemName || 'İşçilik', meta: 'Yeni eklendi', price: pr });
   toast('Kalem eklendi: ' + money(pr));
-  go(dev === 'phone' ? 'work' : 'detail', dev);
+  go(dev === 'phone' ? 'work' : 'detail', 'back', dev);
 };
 window.padKey = k => { DB.draftItemPrice = k === '⌫' ? String(DB.draftItemPrice).slice(0, -1) : (String(DB.draftItemPrice) + k).slice(0, 6); render(); };
 window.chStock = (id, d) => { const p = DB.parts.find(x => x.id === id); if (p) { p.qty = Math.max(0, p.qty + d); render(); } };
@@ -619,72 +826,167 @@ window.approveMockDevice = () => {
 };
 window.dUpd = nm => { const d = DB.devices.find(x => x.name === nm); if (d) { d.ver = 'v1.4.0'; d.latest = true; toast(nm + ' güncellendi ✓'); render(); } };
 
-// Feedback sidebar logic
+// Pin-commenting system (click ANY spot on screen!)
+function setMode(m) {
+  MODE = m; openPinIdx = null;
+  document.querySelectorAll('#modeSeg button').forEach(b => {
+    const on = b.dataset.mode === MODE;
+    b.classList.toggle('on', on);
+    b.classList.toggle('pin-on', on && MODE === 'pin');
+  });
+  document.getElementById('pinBanner').classList.toggle('show', MODE === 'pin');
+  renderPins();
+}
+document.querySelectorAll('#modeSeg button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+document.getElementById('quickPin').onclick = () => setMode(MODE === 'pin' ? 'use' : 'pin');
+window.addEventListener('keydown', e => {
+  if (e.key.toLowerCase() === 'c' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) setMode(MODE === 'pin' ? 'use' : 'pin');
+  if (e.key === 'Escape' && openPinIdx !== null) { openPinIdx = null; renderPins(); }
+});
+
+const pinLayer = document.getElementById('pinLayer');
+pinLayer.addEventListener('click', e => {
+  if (MODE !== 'pin' || e.target !== pinLayer) return;
+  const r = pinLayer.getBoundingClientRect();
+  const x = Math.round(((e.clientX - r.left) / r.width) * 1000) / 10;
+  const y = Math.round(((e.clientY - r.top) / r.height) * 1000) / 10;
+  const key = curKey();
+  if (!STATE.pins[key]) STATE.pins[key] = [];
+  STATE.pins[key].push({ x, y, text: '' });
+  openPinIdx = STATE.pins[key].length - 1;
+  saveState(); renderPins(); renderSidebar();
+  setTimeout(() => { const ta = pinLayer.querySelector('textarea'); if (ta) ta.focus(); }, 20);
+});
+
+function renderPins() {
+  pinLayer.classList.toggle('active', MODE === 'pin');
+  const list = STATE.pins[curKey()] || [];
+  let html = list.map((p, i) => `<button type="button" class="pin ${openPinIdx===i?'open':''}" style="left:${p.x}%;top:${p.y}%" onclick="event.stopPropagation();openPinIdx=${openPinIdx===i?'null':i};renderPins()">${i+1}</button>`).join('');
+  if (openPinIdx !== null && list[openPinIdx]) {
+    const p = list[openPinIdx];
+    const left = Math.min(Math.max(p.x, 12), 62);
+    const top = Math.min(Math.max(p.y, 10), 75);
+    html += `<div class="pin-pop" style="left:${left}%;top:${top}%" onclick="event.stopPropagation()">
+      <b style="font-size:13px;display:block;margin-bottom:6px">📍 Nokta #${openPinIdx+1} (${devName()} · ${scrName()})</b>
+      <textarea id="pinTa" rows="3" placeholder="Bu nokta için yorumun…">${(p.text||'').replace(/</g,'&lt;')}</textarea>
+      <div class="p-acts">
+        <button type="button" class="btn danger" style="min-height:34px;padding:4px 10px;font-size:12px" onclick="delPin('${curKey()}',${openPinIdx})">Sil</button>
+        <button type="button" class="btn primary" style="min-height:34px;padding:4px 12px;font-size:12px" onclick="savePinText(${openPinIdx})">Kaydet</button>
+      </div>
+    </div>`;
+  }
+  pinLayer.innerHTML = html;
+}
+window.savePinText = i => {
+  const ta = document.getElementById('pinTa');
+  if (ta && STATE.pins[curKey()]?.[i]) {
+    STATE.pins[curKey()][i].text = ta.value.trim();
+    saveState(); toast('Nokta yorumu kaydedildi ✓');
+  }
+  openPinIdx = null; renderPins(); renderSidebar();
+};
+window.delPin = (key, i) => {
+  if (!STATE.pins[key]) return;
+  STATE.pins[key].splice(i, 1);
+  if (!STATE.pins[key].length) delete STATE.pins[key];
+  openPinIdx = null; saveState(); renderPins(); renderSidebar();
+};
+
+// Sidebar feedback
 let curVote = '';
-function renderFeedback() {
-  const key = fbKey();
-  document.getElementById('fbScreenTag').textContent = `${devLabel()} · ${scrLabel()}`;
-  const cur = FB[key] || { vote: '', text: '' };
+const revInput = document.getElementById('reviewerName');
+revInput.value = STATE.reviewer || '';
+revInput.oninput = () => { STATE.reviewer = revInput.value; saveState(); };
+
+function renderSidebar() {
+  const key = curKey();
+  document.getElementById('fbScreenTag').textContent = `${devName()} · ${scrName()}`;
+  const cur = STATE.screens[key] || { vote: '', text: '' };
   curVote = cur.vote || '';
   document.getElementById('voteOk').classList.toggle('on', curVote === 'ok');
   document.getElementById('voteFix').classList.toggle('on', curVote === 'fix');
   document.getElementById('fbText').value = cur.text || '';
 
-  const entries = Object.entries(FB).filter(([, v]) => v.vote || (v.text && v.text.trim()));
-  document.getElementById('fbCount').textContent = `${entries.length} geri bildirim`;
-  document.getElementById('fbList').innerHTML = entries.length ? entries.map(([k, v]) => `<div class="fb-item">
-    <button class="del" onclick="delFb('${k}')">Sil</button>
-    <b>${v.label || k} ${v.vote === 'ok' ? '👍' : v.vote === 'fix' ? '🔧' : ''}</b>
-    <div>${(v.text || 'Yalnız oy verildi').replace(/</g, '&lt;')}</div>
-  </div>`).join('') : '<div class="muted">Henüz yorum yok. İstediğin ekrana gelip yukarıdan ekle.</div>';
+  const items = [];
+  for (const [k, v] of Object.entries(STATE.screens)) {
+    if (!v.vote && !(v.text && v.text.trim())) continue;
+    const [d, s] = k.split(':');
+    items.push({ kind: 'gen', key: k, d, s, label: `${devName(d)} · ${scrName(d, s)}`, vote: v.vote, text: v.text });
+  }
+  for (const [k, arr] of Object.entries(STATE.pins)) {
+    const [d, s] = k.split(':');
+    arr.forEach((p, idx) => items.push({ kind: 'pin', key: k, d, s, idx, label: `📍 #${idx+1} · ${devName(d)} · ${scrName(d, s)}`, text: p.text || '(boş iğne)' }));
+  }
+  document.getElementById('fbCount').textContent = `${items.length} yorum`;
+  document.getElementById('fbList').innerHTML = items.length ? items.map(it => `<div class="fb-item ${it.kind==='pin'?'is-pin':''}" onclick="jumpTo('${it.d}','${it.s}',${it.kind==='pin'?it.idx:'null'})">
+    <button class="del" onclick="event.stopPropagation();${it.kind==='pin'?`delPin('${it.key}',${it.idx})`:`delGen('${it.key}')`}">Sil</button>
+    <b>${it.label} ${it.vote==='ok'?'👍':it.vote==='fix'?'🔧':''}</b>
+    <div>${(it.text || 'Yalnız oy verildi').replace(/</g,'&lt;')}</div>
+  </div>`).join('') : '<div class="muted">Henüz yorum yok. İstediğin ekrana gelip nokta bırak veya genel yorum ekle.</div>';
 }
-window.delFb = k => { delete FB[k]; localStorage.setItem(STORE_KEY, JSON.stringify(FB)); render(); };
-document.getElementById('voteOk').onclick = () => { curVote = curVote === 'ok' ? '' : 'ok'; saveCurrentFb(false); };
-document.getElementById('voteFix').onclick = () => { curVote = curVote === 'fix' ? '' : 'fix'; saveCurrentFb(false); };
-document.getElementById('saveFb').onclick = () => saveCurrentFb(true);
-function saveCurrentFb(showToast) {
-  const key = fbKey(), text = document.getElementById('fbText').value.trim();
-  if (!curVote && !text) { delete FB[key]; } else { FB[key] = { label: `${devLabel()} · ${scrLabel()}`, vote: curVote, text }; }
-  localStorage.setItem(STORE_KEY, JSON.stringify(FB));
-  if (showToast) toast('Yorum kaydedildi ✓');
+window.jumpTo = (d, s, pinIdx) => { DEV = d; SCR = s; ANIM = 'fade'; openPinIdx = pinIdx; render(); };
+window.delGen = k => { delete STATE.screens[k]; saveState(); render(); };
+document.getElementById('voteOk').onclick = () => { curVote = curVote === 'ok' ? '' : 'ok'; saveGen(false); };
+document.getElementById('voteFix').onclick = () => { curVote = curVote === 'fix' ? '' : 'fix'; saveGen(false); };
+document.getElementById('saveFb').onclick = () => saveGen(true);
+function saveGen(showToast) {
+  const key = curKey(), text = document.getElementById('fbText').value.trim();
+  if (!curVote && !text) delete STATE.screens[key];
+  else STATE.screens[key] = { vote: curVote, text };
+  saveState();
+  if (showToast) toast('Genel yorum kaydedildi ✓');
   render();
 }
-document.getElementById('clearFb').onclick = () => { if (!confirm('Tüm yorumların silinsin mi?')) return; FB = {}; localStorage.removeItem(STORE_KEY); render(); };
+document.getElementById('clearFb').onclick = () => {
+  if (!confirm('Tüm yorumlar ve iğneler silinsin mi?')) return;
+  STATE = { reviewer: STATE.reviewer, screens: {}, pins: {} };
+  openPinIdx = null; saveState(); render();
+};
 
 function buildExportMd() {
-  const who = document.getElementById('reviewerName').value.trim();
-  const entries = Object.entries(FB).filter(([, v]) => v.vote || (v.text && v.text.trim()));
-  if (!entries.length) return '';
-  const lines = [`# DükkanPro Prototip Geri Bildirimleri${who ? ' — ' + who : ''}`, ''];
-  for (const [, v] of entries) lines.push(`- **${v.label}** [${v.vote === 'ok' ? 'BEĞENDİM' : v.vote === 'fix' ? 'DÜZENLENSİN' : 'NOT'}]: ${v.text || '(not yok)'}`);
-  return lines.join('\n');
+  const lines = [`# DükkanPro Prototip Geri Bildirimleri${STATE.reviewer ? ' — ' + STATE.reviewer : ''}`, ''];
+  let n = 0;
+  for (const [k, v] of Object.entries(STATE.screens)) {
+    if (!v.vote && !(v.text && v.text.trim())) continue;
+    const [d, s] = k.split(':'); n++;
+    lines.push(`- **${devName(d)} · ${scrName(d, s)}** [${v.vote==='ok'?'BEĞENDİM':v.vote==='fix'?'DÜZENLENSİN':'NOT'}]: ${v.text || '(not yok)'}`);
+  }
+  for (const [k, arr] of Object.entries(STATE.pins)) {
+    const [d, s] = k.split(':');
+    arr.forEach((p, idx) => { n++; lines.push(`- **📍 ${devName(d)} · ${scrName(d, s)} (Nokta #${idx+1}, %${p.x},%${p.y})**: ${p.text || '(not yok)'}`); });
+  }
+  return n ? lines.join('\n') : '';
 }
 document.getElementById('copyAll').onclick = async () => {
   const md = buildExportMd();
-  if (!md) { toast('Önce en az bir ekrana yorum bırak'); return; }
-  try { await navigator.clipboard.writeText(md); toast('Tüm geri bildirimler kopyalandı — WhatsApp veya sohbete yapıştırabilirsin ✓'); }
+  if (!md) { toast('Önce en az bir yorum veya nokta ekle'); return; }
+  try { await navigator.clipboard.writeText(md); toast('Tüm yorumlar kopyalandı ✓'); }
   catch { prompt('Kopyala:', md); }
 };
 document.getElementById('dlAll').onclick = () => {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({ reviewer: document.getElementById('reviewerName').value, feedback: FB }, null, 2)], { type: 'application/json' }));
-  a.download = 'dukkanpro-geri-bildirim.json'; a.click();
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(STATE, null, 2)], { type: 'application/json' }));
+  a.download = 'dukkanpro-yorumlar.json'; a.click();
 };
 
-document.querySelectorAll('.dev-tab').forEach(b => b.onclick = () => {
-  DEV = b.dataset.dev; SCR = SCREENS[DEV][0][0]; render();
+document.querySelectorAll('#devSeg button').forEach(b => b.onclick = () => {
+  DEV = b.dataset.dev; SCR = SCREENS[DEV][0][0]; ANIM = 'fade'; openPinIdx = null; render();
 });
 
 function render() {
-  document.querySelectorAll('.dev-tab').forEach(b => b.classList.toggle('on', b.dataset.dev === DEV));
-  document.getElementById('screenPills').innerHTML = SCREENS[DEV].map(([id, lb]) => {
-    const has = FB[`${DEV}:${id}`];
-    return `<button class="sp ${SCR===id?'on':''}" onclick="go('${id}')">${lb}${has?'<span class="dot"></span>':''}</button>`;
+  document.querySelectorAll('#devSeg button').forEach(b => b.classList.toggle('on', b.dataset.dev === DEV));
+  document.getElementById('flowBar').innerHTML = SCREENS[DEV].map(([id, lb]) => {
+    const k = `${DEV}:${id}`;
+    const has = Boolean(STATE.screens[k] || (STATE.pins[k] && STATE.pins[k].length));
+    return `<button class="sp ${SCR===id?'on':''}" onclick="go('${id}','fade')">${lb}${has?'<span class="pdot"></span>':''}</button>`;
   }).join('');
-  const st = document.getElementById('stage');
-  st.className = 'frame ' + DEV;
-  st.innerHTML = DEV === 'phone' ? renderPhone() : DEV === 'tablet' ? renderTablet() : renderDesktop();
-  renderFeedback();
+  const frame = document.getElementById('frame');
+  frame.className = 'frame ' + DEV;
+  const vp = document.getElementById('viewport');
+  const html = DEV === 'phone' ? renderPhone() : DEV === 'tablet' ? renderTablet() : renderDesktop();
+  vp.innerHTML = `<div class="anim-${ANIM}">${html}</div>`;
+  renderPins();
+  renderSidebar();
 }
 render();
 </script>
