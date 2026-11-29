@@ -1,0 +1,44 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DükkanPro — Özellikler</title><meta name="description" content="Oto sanayi esnafı için araç, müşteri, iş emri ve parça takibi. Bütün özellikler.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css"></head><body>
+<header class="top"><div class="bar"><a class="logo" href="./">DÜKKAN<b>PRO</b></a><nav><a class="on" href="./">Özellikler</a><a href="prototip.html">İnteraktif Prototip (Dene & Yorumla)</a><a href="akis.html">Bir iş nasıl ilerler?</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Dükkânın defteri,<br>cebinde ve masanda.</h1>
+<p>Oto sanayi esnafı için araç, müşteri, iş emri, ödeme ve parça takibi. Araç gelince plakayı çek; teslim edilene kadar her şey tek kayıtta. İnternet gitse bile çalışır.</p>
+<div class="btns"><a class="btn p" href="prototip.html">▶ İnteraktif prototipi dene & yorum yaz →</a><a class="btn" href="akis.html">Bir iş nasıl ilerler?</a><a class="btn" href="#liste">Bütün özellikler</a></div>
+<div class="stats" id="stats"></div></section>
+<section><h2 class="sec">Üç parça, tek sistem</h2>
+<div class="three">
+<div class="card"><h3>📱 Telefon</h3><p>Araç geldiğinde, tamir sırasında. Plakayı çek, işi ve fotoğrafı ekle, parayı al. Çevrimdışı çalışır, pili yormaz.</p></div>
+<div class="card"><h3>🖥️ Masaüstü / tablet</h3><p>Ofis: bütün işler, müşteriler, stok, raporlar, ayarlar. Fiş ve teklifi A4 PDF yazdırır.</p></div>
+<div class="card"><h3>🗄️ Sunucu</h3><p>Dükkândaki bir bilgisayarda durur. Verinin sahibi sensin: yerel ağ, günlük yedek, şifreli kopya, ücretli servis yok.</p></div></div></section>
+<section id="ekranlar"><h2 class="sec">Gerçek ekranlar</h2><p class="lead">Tasarım tuvalindeki <b id="galn"></b> ekranın hepsi, iş akışındaki adıma göre. Aç, büyütmek için tıkla.</p><div id="gal"></div></section>
+<section id="liste"><h2 class="sec">Özellikler</h2><p class="lead">Kısa liste. Ayrıntı için bir özelliğe dokun. <span class="tag ok">yeşil</span> hazır, <span class="tag warn">sarı</span> kısmen, <span class="tag g">gri</span> planlı.</p>
+<div class="tools"><input id="q" type="search" placeholder="Özellik ara… (ör. yedek, plaka, ödeme)"><span id="chips"></span></div>
+<div id="out"></div></section>
+<div class="lb" id="lb"><img id="lbi" alt=""></div><footer>DükkanPro · Linux, Windows, Android · C# / .NET</footer></main>
+<script src="data.js"></script>
+<script src="boardmap.js"></script>
+<script>
+const W={S:"Dükkan sahibi",U:"Usta",H:"Herkes"},P={T:"Telefon",M:"Masaüstü / tablet",S:"Sunucu"},ST={ok:["Hazır","ok"],part:["Kısmen","warn"],plan:["Planlı","g"]};
+const all=GROUPS.flatMap(g=>g.f);
+const cnt=s=>all.filter(f=>f.s===s).length;
+stats.innerHTML=[[all.length,"özellik"],[cnt("ok"),"hazır"],[GROUPS.length,"alan"],[NODES.length,"adımlık iş akışı"]].map(([a,b])=>`<div class="stat"><b>${a}</b><span>${b}</span></div>`).join("");
+let filt="all";
+const chips=[["all","Hepsi"],["ok","Hazır"],["part","Kısmen"],["plan","Planlı"],["S","Sadece sahip"]];
+function drawChips(){document.getElementById("chips").innerHTML=chips.map(([k,l])=>`<button class="chip ${k===filt?"on":""}" data-k="${k}">${l}</button>`).join(" ")}
+document.getElementById("chips").onclick=e=>{const k=e.target.dataset.k;if(!k)return;filt=k;drawChips();draw()};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+function draw(){const q=document.getElementById("q").value.trim().toLocaleLowerCase("tr");
+ const ok=f=>(filt==="all"||f.s===filt||(filt==="S"&&f.w==="S"))&&(!q||(f.n+" "+f.d).toLocaleLowerCase("tr").includes(q));
+ const h=GROUPS.map(g=>{const fs=g.f.filter(ok);if(!fs.length)return"";
+  return`<div class="group"><h3><i>${g.i}</i>${g.t}</h3><div class="pills">${fs.map(f=>`<button class="pill ${ST[f.s][1]}" data-d="${esc(f.d)}" title="${esc(f.d)}">${esc(f.n)}</button>`).join("")}</div></div>`}).join("");
+ document.getElementById("out").innerHTML=h||'<div class="empty">Eşleşen özellik yok.</div>'}
+document.getElementById("out").onclick=e=>{const b=e.target.closest(".pill");if(!b)return;const g=b.closest(".group");let n=g.querySelector(".pd");if(!n){n=document.createElement("div");n.className="pd";g.appendChild(n)}n.textContent=b.textContent+": "+b.dataset.d};
+const nm=Object.fromEntries(NODES.map(n=>[n.id,n]));
+let tot=0;gal.innerHTML=NODES.filter(n=>(BOARDS[n.id]||[]).length).map(n=>{const b=BOARDS[n.id];tot+=b.length;return`<details class="gd" ${n.k!=="lane"?"open":""}><summary><b>${n.dev} ${n.t}</b> <span class="tag">${b.length} ekran</span></summary><div class="gal">${b.map(s=>`<figure><img loading="lazy" src="shots/${s[0]}.png" alt="${s[1]}" data-big="1"><figcaption>${s[1]}</figcaption></figure>`).join("")}</div></details>`}).join("");
+document.getElementById("galn").textContent=tot;
+gal.onclick=e=>{if(e.target.dataset.big){lbi.src=e.target.src;lb.classList.add("on")}};lb.onclick=()=>lb.classList.remove("on");
+document.getElementById("q").oninput=draw;drawChips();draw();
+</script></body></html>

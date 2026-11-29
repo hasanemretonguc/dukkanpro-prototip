@@ -1,0 +1,2048 @@
+[
+ {
+  "name": "Activity",
+  "w": 1440,
+  "h": 1351,
+  "title": "Kayıtlar (kim ne yaptı)"
+ },
+ {
+  "name": "CustomerDetail",
+  "w": 1440,
+  "h": 1024,
+  "title": "Müşteri detayı"
+ },
+ {
+  "name": "Customers",
+  "w": 1440,
+  "h": 924,
+  "title": "Müşteriler"
+ },
+ {
+  "name": "DlgAddExpense",
+  "w": 680,
+  "h": 900,
+  "title": "Pencere: dışarı ödeme ekle"
+ },
+ {
+  "name": "DlgAddLabor",
+  "w": 680,
+  "h": 1030,
+  "title": "Pencere: işçilik ekle"
+ },
+ {
+  "name": "DlgAddPart",
+  "w": 720,
+  "h": 931,
+  "title": "Pencere: parça ekle"
+ },
+ {
+  "name": "DlgCancel",
+  "w": 600,
+  "h": 504,
+  "title": "Pencere: iş emrini iptal et"
+ },
+ {
+  "name": "DlgCatalogPart",
+  "w": 720,
+  "h": 784,
+  "title": "Pencere: parça kodu ve muadiller"
+ },
+ {
+  "name": "DlgChangeOwner",
+  "w": 680,
+  "h": 724,
+  "title": "Pencere: araç sahibini değiştir"
+ },
+ {
+  "name": "DlgChangePlate",
+  "w": 640,
+  "h": 584,
+  "title": "Pencere: plaka değişti"
+ },
+ {
+  "name": "DlgDeliver",
+  "w": 680,
+  "h": 763,
+  "title": "Pencere: teslim et"
+ },
+ {
+  "name": "DlgExport",
+  "w": 620,
+  "h": 553,
+  "title": "Pencere: kayıtları aktar"
+ },
+ {
+  "name": "DlgFitment",
+  "w": 640,
+  "h": 600,
+  "title": "Pencere: uyumluluk kaydedelim mi"
+ },
+ {
+  "name": "DlgLogin",
+  "w": 480,
+  "h": 640,
+  "title": "Giriş"
+ },
+ {
+  "name": "DlgNewOrder",
+  "w": 680,
+  "h": 765,
+  "title": "Pencere: yeni iş emri"
+ },
+ {
+  "name": "DlgNewPart",
+  "w": 700,
+  "h": 969,
+  "title": "Pencere: yeni parça"
+ },
+ {
+  "name": "DlgPhotoView",
+  "w": 900,
+  "h": 724,
+  "title": "Pencere: fotoğraf"
+ },
+ {
+  "name": "DlgRuhsat",
+  "w": 760,
+  "h": 822,
+  "title": "Pencere: ruhsattan oku"
+ },
+ {
+  "name": "DlgSettings",
+  "w": 760,
+  "h": 1328,
+  "title": "Pencere: ayarlar"
+ },
+ {
+  "name": "DlgStockEntry",
+  "w": 680,
+  "h": 846,
+  "title": "Pencere: stok girişi"
+ },
+ {
+  "name": "DlgVinConflict",
+  "w": 640,
+  "h": 544,
+  "title": "Pencere: şase zaten kayıtlı"
+ },
+ {
+  "name": "DskMBackupList",
+  "w": 1440,
+  "h": 1268,
+  "title": "Masaüstü: Yedekleri göster ve nasıl geri yüklenir"
+ },
+ {
+  "name": "DskMComplaintChips",
+  "w": 1440,
+  "h": 1036,
+  "title": "Masaüstü: Şikayet: sesle yazma"
+ },
+ {
+  "name": "DskMConnectFail",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Bağlanamadı (adres yanlış, sunucu kapalı, zaman aşımı)"
+ },
+ {
+  "name": "DskMCustDebt",
+  "w": 1440,
+  "h": 992,
+  "title": "Masaüstü: Borç tahsil et (işe bağlı olmayan ödeme)"
+ },
+ {
+  "name": "DskMCustEmpty",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Müşteriler: liste boş / sonuç yok"
+ },
+ {
+  "name": "DskMCustImport",
+  "w": 1440,
+  "h": 1740,
+  "title": "Masaüstü: Müşterileri Excel'den içe aktar"
+ },
+ {
+  "name": "DskMCustomerPick",
+  "w": 1440,
+  "h": 1108,
+  "title": "Masaüstü: Müşteri seç"
+ },
+ {
+  "name": "DskMDeviceInstall",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Cihaz ekle (QR ile uygulama kurulumu)"
+ },
+ {
+  "name": "DskMErrors",
+  "w": 1440,
+  "h": 948,
+  "title": "Masaüstü: Hata ve durum satırları kataloğu"
+ },
+ {
+  "name": "DskMFingerprint",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Sertifika / parmak izi değişti uyarısı"
+ },
+ {
+  "name": "DskMForbidden",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: İzin yok (usta)"
+ },
+ {
+  "name": "DskMHomeOffline",
+  "w": 1440,
+  "h": 1208,
+  "title": "Masaüstü: Ana ekran çevrimdışı"
+ },
+ {
+  "name": "DskMItemEdit",
+  "w": 1440,
+  "h": 980,
+  "title": "Masaüstü: Kalem düzenle / sil"
+ },
+ {
+  "name": "DskMJobNotFound",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: İş bulunamadı"
+ },
+ {
+  "name": "DskMLicense",
+  "w": 1440,
+  "h": 1040,
+  "title": "Masaüstü: Onay ve abonelik (salt okunur durumu)"
+ },
+ {
+  "name": "DskMLoading",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Yükleniyor (iskelet)"
+ },
+ {
+  "name": "DskMLoginLocked",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Giriş: yanlış PIN ve kilitli hesap"
+ },
+ {
+  "name": "DskMNewShop",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Yeni dükkan ekle"
+ },
+ {
+  "name": "DskMNotify",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Müşteriye haber ver (WhatsApp / SMS)"
+ },
+ {
+  "name": "DskMObdClear",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: OBD: kodları sil (onay)"
+ },
+ {
+  "name": "DskMObdCodes",
+  "w": 1440,
+  "h": 1020,
+  "title": "Masaüstü: OBD: arıza kodları"
+ },
+ {
+  "name": "DskMObdConnect",
+  "w": 1440,
+  "h": 956,
+  "title": "Masaüstü: OBD: bağlan"
+ },
+ {
+  "name": "DskMObdInfo",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: OBD: kodu araştır"
+ },
+ {
+  "name": "DskMOffline",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Bağlantı yok (bekleyen kayıt sayısı)"
+ },
+ {
+  "name": "DskMOrdersEmpty",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: İş emirleri: hiç iş yok"
+ },
+ {
+  "name": "DskMPartsError",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Parçalarım: yüklenemedi / çevrimdışı"
+ },
+ {
+  "name": "DskMPartsLoading",
+  "w": 1440,
+  "h": 936,
+  "title": "Masaüstü: Parçalarım: yükleniyor"
+ },
+ {
+  "name": "DskMPartsLow",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Parçalarım: azalanlar ve stokta yok süzgeci"
+ },
+ {
+  "name": "DskMPartsSearch",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Parçalarım: arama sonucu (kod, ad)"
+ },
+ {
+  "name": "DskMPayEdit",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Ödeme düzelt (sahip)"
+ },
+ {
+  "name": "DskMPhotoDelete",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Fotoğraf sil (onay, izin yok)"
+ },
+ {
+  "name": "DskMPhotoTake",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Fotoğraf çek / ekle"
+ },
+ {
+  "name": "DskMPlateScan",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Plakayı çek (Bu plaka doğru mu?)"
+ },
+ {
+  "name": "DskMQuote",
+  "w": 1440,
+  "h": 1020,
+  "title": "Masaüstü: Teklif (taslak) ve onaylanınca işe başla"
+ },
+ {
+  "name": "DskMReportPrint",
+  "w": 794,
+  "h": 1123,
+  "title": "Masaüstü: Rapor yazdır / dışa aktar (Excel CSV)"
+ },
+ {
+  "name": "DskMReturn",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: İade (teslimden sonra, yalnız dükkan sahibi)"
+ },
+ {
+  "name": "DskMRuhsatBlur",
+  "w": 1440,
+  "h": 936,
+  "title": "Masaüstü: Ruhsat okunamadı"
+ },
+ {
+  "name": "DskMSearch",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Ara (plaka, şase, isim, telefon)"
+ },
+ {
+  "name": "DskMSearchEmpty",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Arama: sonuç yok"
+ },
+ {
+  "name": "DskMShops",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Dükkanlar (hangi dükkan)"
+ },
+ {
+  "name": "DskMShopStatus",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Durum (sunucu, merkez, hata raporu)"
+ },
+ {
+  "name": "DskMStatement",
+  "w": 794,
+  "h": 1123,
+  "title": "Masaüstü: Hesap özeti (müşteri ekstresi) yazdır"
+ },
+ {
+  "name": "DskMStockLedger",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Stok defteri (tüm parça hareketleri)"
+ },
+ {
+  "name": "DskMUnsent",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Gönderilemeyenler"
+ },
+ {
+  "name": "DskMUserForm",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Yeni usta / kullanıcı ekle ve düzenle"
+ },
+ {
+  "name": "DskMUserMenu",
+  "w": 1440,
+  "h": 984,
+  "title": "Masaüstü: Kullanıcı menüsü ve çıkış (gönderilemeyen uyarısı)"
+ },
+ {
+  "name": "DskMVehDue",
+  "w": 1440,
+  "h": 924,
+  "title": "Masaüstü: Bakımı yaklaşanlar"
+ },
+ {
+  "name": "DskMVehEmpty",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Araçlar: liste boş / sonuç yok"
+ },
+ {
+  "name": "DskMVehOwners",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Araç sahip geçmişi (yalnız dükkan sahibi)"
+ },
+ {
+  "name": "DskMVersion",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Sürüm uyumsuzluğu (uygulama / sunucu eski)"
+ },
+ {
+  "name": "DskMVinFound",
+  "w": 1440,
+  "h": 1204,
+  "title": "Masaüstü: Şase bulundu (marka, model, yıl)"
+ },
+ {
+  "name": "DskMVinScan",
+  "w": 1440,
+  "h": 900,
+  "title": "Masaüstü: Şase çek"
+ },
+ {
+  "name": "DskMWoDetails",
+  "w": 1440,
+  "h": 1504,
+  "title": "Masaüstü: Detay ekle (km, yer, not, dışarı ödeme)"
+ },
+ {
+  "name": "FbActivity",
+  "w": 1440,
+  "h": 1351,
+  "title": "Kayıtlar: dışarı ödeme"
+ },
+ {
+  "name": "FbDlgAddExpense",
+  "w": 680,
+  "h": 900,
+  "title": "Pencere: dışarı ödeme ekle"
+ },
+ {
+  "name": "FbDlgNewPart",
+  "w": 700,
+  "h": 969,
+  "title": "Pencere: yeni parça (kod başta)"
+ },
+ {
+  "name": "FbMain",
+  "w": 1440,
+  "h": 980,
+  "title": "Bugünkü işler: dönem sekmeleri"
+ },
+ {
+  "name": "FbParts",
+  "w": 1440,
+  "h": 1143,
+  "title": "Parçalarım: kod - ad - adet - not"
+ },
+ {
+  "name": "FbPhoneAddExpense",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: dışarı ödeme"
+ },
+ {
+  "name": "FbPhoneDetails",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Detay ekle (dışarı ödeme, not)"
+ },
+ {
+  "name": "FbPhoneNote",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: not"
+ },
+ {
+  "name": "FbPhoneStockAdd",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: yeni parça (kod)"
+ },
+ {
+  "name": "FbPhoneStock",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Parçalarım (kod görünür)"
+ },
+ {
+  "name": "FbReports",
+  "w": 1440,
+  "h": 2466,
+  "title": "Raporlar: Bu yıl + işlerden kalan"
+ },
+ {
+  "name": "FbWorkOrder",
+  "w": 1440,
+  "h": 1762,
+  "title": "İş emri: dışarı ödemeler"
+ },
+ {
+  "name": "HubInstalls",
+  "w": 1440,
+  "h": 900,
+  "title": "Hub: Dükkânlar, onay ve abonelik"
+ },
+ {
+  "name": "HubIssueDetail",
+  "w": 1440,
+  "h": 900,
+  "title": "Hub: Hata ayrıntısı, olay izi ve yığın"
+ },
+ {
+  "name": "HubIssues",
+  "w": 1440,
+  "h": 900,
+  "title": "Hub: Hatalar (aynı hata tek satır)"
+ },
+ {
+  "name": "Main",
+  "w": 1440,
+  "h": 980,
+  "title": "İş emirleri (pano)"
+ },
+ {
+  "name": "NConflicts",
+  "w": 1440,
+  "h": 900,
+  "title": "Çakışmalar (hangi sürüm kalsın)"
+ },
+ {
+  "name": "NConnect",
+  "w": 1440,
+  "h": 900,
+  "title": "Sunucuya bağlan / ilk kurulum"
+ },
+ {
+  "name": "NCustomerDuplicate",
+  "w": 1440,
+  "h": 1130,
+  "title": "Müşteri kaydederken benzer müşteri uyarısı"
+ },
+ {
+  "name": "NCustomerMerge",
+  "w": 1440,
+  "h": 1000,
+  "title": "Müşteri birleştirme (sahip)"
+ },
+ {
+  "name": "NErase",
+  "w": 1440,
+  "h": 1060,
+  "title": "Müşteri anonimleştir + dışa aktar"
+ },
+ {
+  "name": "NewCustomer",
+  "w": 1440,
+  "h": 924,
+  "title": "Yeni müşteri"
+ },
+ {
+  "name": "NewVehicle",
+  "w": 1440,
+  "h": 959,
+  "title": "Yeni araç"
+ },
+ {
+  "name": "NFitmentCard",
+  "w": 1440,
+  "h": 900,
+  "title": "Teslim sonrası: parça uydu mu kartı"
+ },
+ {
+  "name": "NMoreMenu",
+  "w": 1440,
+  "h": 900,
+  "title": "Üst menü: Daha fazla açık"
+ },
+ {
+  "name": "NOrdersFilters",
+  "w": 1440,
+  "h": 1100,
+  "title": "İş emirleri: Teklifler, Teslim yaklaşan, Arşiv süzgeçleri"
+ },
+ {
+  "name": "NOwnerChange",
+  "w": 1440,
+  "h": 1000,
+  "title": "Sahip değiştir (araç adım sayfası)"
+ },
+ {
+  "name": "NPaymentPage",
+  "w": 1440,
+  "h": 960,
+  "title": "Ödeme sayfası (Parayı aldım, sonuç)"
+ },
+ {
+  "name": "NPlateChange",
+  "w": 1440,
+  "h": 900,
+  "title": "Plaka değişti (araç adım sayfası)"
+ },
+ {
+  "name": "NServiceReminder",
+  "w": 1440,
+  "h": 780,
+  "title": "Araçta sonraki bakım kartı"
+ },
+ {
+  "name": "NSettings",
+  "w": 1440,
+  "h": 2560,
+  "title": "Ayarlar sayfası (sunucu, yedek, kullanıcılar)"
+ },
+ {
+  "name": "NSupplierOrder",
+  "w": 1440,
+  "h": 1180,
+  "title": "Tedarikçiye göre sipariş listesi"
+ },
+ {
+  "name": "NSuppliers",
+  "w": 1440,
+  "h": 960,
+  "title": "Tedarikçiler (liste, yeni/düzenle)"
+ },
+ {
+  "name": "Parts",
+  "w": 1440,
+  "h": 1143,
+  "title": "Parçalarım (stok takibi)"
+ },
+ {
+  "name": "PartsEmpty",
+  "w": 1440,
+  "h": 900,
+  "title": "Parçalarım: sonuç yok"
+ },
+ {
+  "name": "Payment",
+  "w": 680,
+  "h": 861,
+  "title": "Ödeme penceresi"
+ },
+ {
+  "name": "PhoneAddExpense",
+  "w": 390,
+  "h": 844,
+  "title": "Detay: dışarı ödeme"
+ },
+ {
+  "name": "PhoneAddItem",
+  "w": 390,
+  "h": 844,
+  "title": "5b. İş / parça ekle"
+ },
+ {
+  "name": "PhoneAddVehicle",
+  "w": 390,
+  "h": 844,
+  "title": "Ne çekeceksin?"
+ },
+ {
+  "name": "PhoneCatalogPart",
+  "w": 390,
+  "h": 844,
+  "title": "Parça kodu ve muadiller"
+ },
+ {
+  "name": "PhoneCustomer",
+  "w": 390,
+  "h": 844,
+  "title": "Müşteri"
+ },
+ {
+  "name": "PhoneDetails",
+  "w": 390,
+  "h": 844,
+  "title": "Detay ekle: ana"
+ },
+ {
+  "name": "PhoneDone",
+  "w": 390,
+  "h": 844,
+  "title": "7. Bitti"
+ },
+ {
+  "name": "PhoneGallery",
+  "w": 390,
+  "h": 844,
+  "title": "Fotoğraflar"
+ },
+ {
+  "name": "PhoneHistory",
+  "w": 390,
+  "h": 844,
+  "title": "Geçmiş işler"
+ },
+ {
+  "name": "PhoneHome",
+  "w": 390,
+  "h": 844,
+  "title": "1. Ana ekran"
+ },
+ {
+  "name": "PhoneJobs",
+  "w": 390,
+  "h": 844,
+  "title": "Açık işler"
+ },
+ {
+  "name": "PhoneKm",
+  "w": 390,
+  "h": 844,
+  "title": "Detay: kilometre"
+ },
+ {
+  "name": "PhoneLocation",
+  "w": 390,
+  "h": 844,
+  "title": "Araç nerede"
+ },
+ {
+  "name": "PhoneLogin",
+  "w": 390,
+  "h": 844,
+  "title": "Giriş: kim kullanıyor"
+ },
+ {
+  "name": "PhoneMAudit",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Kayıtlar (kim ne yaptı)"
+ },
+ {
+  "name": "PhoneMAuditExport",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Kayıtları aktar"
+ },
+ {
+  "name": "PhoneMBackupList",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Yedekleri göster ve nasıl geri yüklenir"
+ },
+ {
+  "name": "PhoneMCamera",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Uygulama içi kamera (plaka, şase, ruhsat, foto)"
+ },
+ {
+  "name": "PhoneMCancel",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: İş emrini iptal et"
+ },
+ {
+  "name": "PhoneMConflictDetail",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Çakışma ayrıntısı (hangi sürüm kalsın)"
+ },
+ {
+  "name": "PhoneMConflicts",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Çakışmalar listesi"
+ },
+ {
+  "name": "PhoneMCustDebt",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Borç tahsil et (işe bağlı olmayan ödeme)"
+ },
+ {
+  "name": "PhoneMCustEdit",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Müşteriyi düzenle (Kayıtlar'a yazılır)"
+ },
+ {
+  "name": "PhoneMCustErase",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Müşteriyi anonimleştir ve verilerini dışa aktar (KVKK)"
+ },
+ {
+  "name": "PhoneMCustImport",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Müşterileri Excel'den içe aktar"
+ },
+ {
+  "name": "PhoneMCustMerge",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Müşteri birleştir (sahip)"
+ },
+ {
+  "name": "PhoneMCustomerPick",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Müşteri seç"
+ },
+ {
+  "name": "PhoneMDeliver",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Teslim et"
+ },
+ {
+  "name": "PhoneMFingerprint",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Sertifika / parmak izi değişti uyarısı"
+ },
+ {
+  "name": "PhoneMFitment",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Parça uydu mu? kartı (uyumluluk öğrenme)"
+ },
+ {
+  "name": "PhoneMForbidden",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: İzin yok (usta)"
+ },
+ {
+  "name": "PhoneMItemEdit",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Kalem düzenle / sil"
+ },
+ {
+  "name": "PhoneMLicense",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Abonelik (salt okunur durumu)"
+ },
+ {
+  "name": "PhoneMLoading",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Yükleniyor (iskelet)"
+ },
+ {
+  "name": "PhoneMMoreMenu",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Daha fazla menüsü"
+ },
+ {
+  "name": "PhoneMOrdersEmpty",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: İş emirleri: hiç iş yok"
+ },
+ {
+  "name": "PhoneMOrdersFilters",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: İş emirleri süzgeçleri (Teklifler, Teslim yaklaşan, Arşiv)"
+ },
+ {
+  "name": "PhoneMOwnerChange",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Sahip değiştir"
+ },
+ {
+  "name": "PhoneMPartsError",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Parçalarım: yüklenemedi / çevrimdışı"
+ },
+ {
+  "name": "PhoneMPartsLoading",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Parçalarım: yükleniyor"
+ },
+ {
+  "name": "PhoneMPartsLow",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Parçalarım: azalanlar ve stokta yok süzgeci"
+ },
+ {
+  "name": "PhoneMPartsSearch",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Parçalarım: arama sonucu (kod, ad)"
+ },
+ {
+  "name": "PhoneMPayEdit",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Ödeme düzelt (sahip)"
+ },
+ {
+  "name": "PhoneMPhotoDelete",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Fotoğraf sil (onay, izin yok)"
+ },
+ {
+  "name": "PhoneMPinChange",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: PIN değiştir"
+ },
+ {
+  "name": "PhoneMPlateChange",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Plaka değişti"
+ },
+ {
+  "name": "PhoneMQuote",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Teklif (taslak) ve onaylanınca işe başla"
+ },
+ {
+  "name": "PhoneMReceipt",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Servis fişi"
+ },
+ {
+  "name": "PhoneMReportPrint",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Rapor yazdır / dışa aktar (Excel CSV)"
+ },
+ {
+  "name": "PhoneMReports",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Raporlar (kasa, borç, sipariş, işlerden kalan)"
+ },
+ {
+  "name": "PhoneMSearchEmpty",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Arama: sonuç yok"
+ },
+ {
+  "name": "PhoneMServiceReminder",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Sonraki bakım (hatırlatma) kartı"
+ },
+ {
+  "name": "PhoneMSettingsBackup",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Ayarlar: yedek (şifre, uyarı)"
+ },
+ {
+  "name": "PhoneMSettings",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Ayarlar (PIN, fiş bilgileri, sunucu, şase sorgusu)"
+ },
+ {
+  "name": "PhoneMSettingsUsers",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Ayarlar: kullanıcılar"
+ },
+ {
+  "name": "PhoneMSetupOwner",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: İlk kurulum: dükkan sahibi hesabı"
+ },
+ {
+  "name": "PhoneMStatement",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Hesap özeti (müşteri ekstresi) yazdır"
+ },
+ {
+  "name": "PhoneMSupplierForm",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Tedarikçi: yeni / düzenle / sil"
+ },
+ {
+  "name": "PhoneMSupplierOrder",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Tedarikçiye göre sipariş listesi"
+ },
+ {
+  "name": "PhoneMSuppliers",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Tedarikçiler (liste)"
+ },
+ {
+  "name": "PhoneMUserMenu",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Kullanıcı menüsü ve çıkış (gönderilemeyen uyarısı)"
+ },
+ {
+  "name": "PhoneMVehDue",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Bakımı yaklaşanlar"
+ },
+ {
+  "name": "PhoneMVersion",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Sürüm uyumsuzluğu (uygulama / sunucu eski)"
+ },
+ {
+  "name": "PhoneMVinConflict",
+  "w": 390,
+  "h": 844,
+  "title": "Telefon: Şase zaten kayıtlı (409)"
+ },
+ {
+  "name": "PhoneNDictate",
+  "w": 390,
+  "h": 844,
+  "title": "Şikayet: sesle yazma"
+ },
+ {
+  "name": "PhoneNErrors",
+  "w": 390,
+  "h": 844,
+  "title": "Hata ve durum satırları"
+ },
+ {
+  "name": "PhoneNewOrder",
+  "w": 390,
+  "h": 844,
+  "title": "4. Şikayet"
+ },
+ {
+  "name": "PhoneNewShop",
+  "w": 390,
+  "h": 844,
+  "title": "Yeni dükkan ekle"
+ },
+ {
+  "name": "PhoneNewUser",
+  "w": 390,
+  "h": 844,
+  "title": "Yeni usta ekle"
+ },
+ {
+  "name": "PhoneNewVehicle",
+  "w": 390,
+  "h": 844,
+  "title": "3b. Araç kayıtlı değil"
+ },
+ {
+  "name": "PhoneNFitParts",
+  "w": 390,
+  "h": 844,
+  "title": "Uyan parçalar: stok"
+ },
+ {
+  "name": "PhoneNHomeOffline",
+  "w": 390,
+  "h": 844,
+  "title": "Ana ekran, çevrimdışı"
+ },
+ {
+  "name": "PhoneNJobNotFound",
+  "w": 390,
+  "h": 844,
+  "title": "İş bulunamadı"
+ },
+ {
+  "name": "PhoneNKmLast",
+  "w": 390,
+  "h": 844,
+  "title": "Kaç km? (son km ile)"
+ },
+ {
+  "name": "PhoneNote",
+  "w": 390,
+  "h": 844,
+  "title": "Detay: not"
+ },
+ {
+  "name": "PhoneNotify",
+  "w": 390,
+  "h": 844,
+  "title": "Müşteriye haber ver"
+ },
+ {
+  "name": "PhoneNSimilarCustomer",
+  "w": 390,
+  "h": 844,
+  "title": "Benzer müşteri bulundu"
+ },
+ {
+  "name": "PhoneNStockItem",
+  "w": 390,
+  "h": 844,
+  "title": "Parça: adet"
+ },
+ {
+  "name": "PhoneNUnsent",
+  "w": 390,
+  "h": 844,
+  "title": "Gönderilemeyenler"
+ },
+ {
+  "name": "PhoneNVinFound",
+  "w": 390,
+  "h": 844,
+  "title": "Şase bulundu"
+ },
+ {
+  "name": "PhoneObdClear",
+  "w": 390,
+  "h": 844,
+  "title": "OBD: kodları sil"
+ },
+ {
+  "name": "PhoneObdCodes",
+  "w": 390,
+  "h": 844,
+  "title": "OBD: arıza kodları"
+ },
+ {
+  "name": "PhoneObdConnect",
+  "w": 390,
+  "h": 844,
+  "title": "OBD: bağlan"
+ },
+ {
+  "name": "PhoneObdDone",
+  "w": 390,
+  "h": 844,
+  "title": "OBD: silindi"
+ },
+ {
+  "name": "PhoneObdHistory",
+  "w": 390,
+  "h": 844,
+  "title": "OBD: arıza geçmişi"
+ },
+ {
+  "name": "PhoneObdInfo",
+  "w": 390,
+  "h": 844,
+  "title": "OBD: kodu araştır"
+ },
+ {
+  "name": "PhoneOffline",
+  "w": 390,
+  "h": 844,
+  "title": "Bağlantı yok"
+ },
+ {
+  "name": "PhoneParts",
+  "w": 390,
+  "h": 844,
+  "title": "Uyan parçalar"
+ },
+ {
+  "name": "PhonePartsEmpty",
+  "w": 390,
+  "h": 844,
+  "title": "Parça arama: sonuç yok"
+ },
+ {
+  "name": "PhonePartsFail",
+  "w": 390,
+  "h": 844,
+  "title": "Parça kodları alınamadı"
+ },
+ {
+  "name": "PhonePartsLoading",
+  "w": 390,
+  "h": 844,
+  "title": "Parça kodları aranıyor"
+ },
+ {
+  "name": "PhonePartsSearch",
+  "w": 390,
+  "h": 844,
+  "title": "Parça arama sonucu"
+ },
+ {
+  "name": "PhonePayment",
+  "w": 390,
+  "h": 844,
+  "title": "6. Para al"
+ },
+ {
+  "name": "PhonePhoto",
+  "w": 390,
+  "h": 844,
+  "title": "Detay: fotoğraf"
+ },
+ {
+  "name": "PhonePhotoView",
+  "w": 390,
+  "h": 844,
+  "title": "Fotoğraf görüntüle"
+ },
+ {
+  "name": "PhonePin",
+  "w": 390,
+  "h": 844,
+  "title": "Giriş: PIN"
+ },
+ {
+  "name": "PhoneRuhsatBlur",
+  "w": 390,
+  "h": 844,
+  "title": "Ruhsat: okunamadı"
+ },
+ {
+  "name": "PhoneRuhsat",
+  "w": 390,
+  "h": 844,
+  "title": "Ruhsat: okunanlar"
+ },
+ {
+  "name": "PhoneRuhsatScan",
+  "w": 390,
+  "h": 844,
+  "title": "Ruhsat: çek"
+ },
+ {
+  "name": "PhoneScan",
+  "w": 390,
+  "h": 844,
+  "title": "2. Plakayı çek"
+ },
+ {
+  "name": "PhoneSearch",
+  "w": 390,
+  "h": 844,
+  "title": "Ara"
+ },
+ {
+  "name": "PhoneSetup",
+  "w": 390,
+  "h": 844,
+  "title": "İlk kurulum"
+ },
+ {
+  "name": "PhoneShops",
+  "w": 390,
+  "h": 844,
+  "title": "Dükkanlar"
+ },
+ {
+  "name": "PhoneStockAdd",
+  "w": 390,
+  "h": 844,
+  "title": "Yeni parça (ad, adet, not)"
+ },
+ {
+  "name": "PhoneStock",
+  "w": 390,
+  "h": 844,
+  "title": "Parçalarım (liste)"
+ },
+ {
+  "name": "PhoneStockEmpty",
+  "w": 390,
+  "h": 844,
+  "title": "Parçalarım: sonuç yok"
+ },
+ {
+  "name": "PhoneVehicle",
+  "w": 390,
+  "h": 844,
+  "title": "3a. Araç kayıtlı"
+ },
+ {
+  "name": "PhoneVinScan",
+  "w": 390,
+  "h": 844,
+  "title": "Şase çek"
+ },
+ {
+  "name": "PhoneWorkOrder",
+  "w": 390,
+  "h": 844,
+  "title": "5. İş sürüyor"
+ },
+ {
+  "name": "Receipt",
+  "w": 794,
+  "h": 1123,
+  "title": "Servis fişi (A4 yazdırma)"
+ },
+ {
+  "name": "Reports",
+  "w": 1440,
+  "h": 2466,
+  "title": "Raporlar (kasa, borç, sipariş)"
+ },
+ {
+  "name": "TabAddExpense",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Dışarı ödeme ekle"
+ },
+ {
+  "name": "TabAddItem",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: İş / parça ekle"
+ },
+ {
+  "name": "TabAudit",
+  "w": 1280,
+  "h": 1324,
+  "title": "Tablet: Kayıtlar (kim ne yaptı)"
+ },
+ {
+  "name": "TabAuditExport",
+  "w": 1280,
+  "h": 1324,
+  "title": "Tablet: Kayıtları aktar"
+ },
+ {
+  "name": "TabBackupList",
+  "w": 1280,
+  "h": 1500,
+  "title": "Tablet: Yedekleri göster ve nasıl geri yüklenir"
+ },
+ {
+  "name": "TabCamera",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Uygulama içi kamera (yatay)"
+ },
+ {
+  "name": "TabCancel",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: İş emrini iptal et"
+ },
+ {
+  "name": "TabComplaintVoice",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Şikayet: sesle yazma"
+ },
+ {
+  "name": "TabConflicts",
+  "w": 1280,
+  "h": 900,
+  "title": "Tablet: Çakışmalar listesi"
+ },
+ {
+  "name": "TabConnect",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Sunucuya bağlan (adres, parmak izi)"
+ },
+ {
+  "name": "TabConnectFail",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Bağlanamadı (adres yanlış, sunucu kapalı, zaman aşımı)"
+ },
+ {
+  "name": "TabCustDebt",
+  "w": 1280,
+  "h": 1372,
+  "title": "Tablet: Borç tahsil et (işe bağlı olmayan ödeme)"
+ },
+ {
+  "name": "TabCustDetail",
+  "w": 1280,
+  "h": 1372,
+  "title": "Tablet: Müşteri detayı"
+ },
+ {
+  "name": "TabCustEmpty",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Müşteriler: liste boş / sonuç yok"
+ },
+ {
+  "name": "TabCustErase",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Müşteriyi anonimleştir ve verilerini dışa aktar (KVKK)"
+ },
+ {
+  "name": "TabCustImport",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Müşterileri Excel'den içe aktar"
+ },
+ {
+  "name": "TabCustList",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Müşteri listesi"
+ },
+ {
+  "name": "TabCustMerge",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Müşteri birleştir (sahip)"
+ },
+ {
+  "name": "TabCustNew",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Yeni müşteri"
+ },
+ {
+  "name": "TabCustomerPick",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Müşteri seç"
+ },
+ {
+  "name": "TabCustSimilar",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Benzer müşteri uyarısı"
+ },
+ {
+  "name": "TabDeliver",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Teslim et"
+ },
+ {
+  "name": "TabDeviceInstall",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Cihaz ekle (QR ile uygulama kurulumu)"
+ },
+ {
+  "name": "TabErrors",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Hata ve durum satırları kataloğu"
+ },
+ {
+  "name": "TabFingerprint",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Sertifika / parmak izi değişti uyarısı"
+ },
+ {
+  "name": "TabFitEmpty",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Uyan parçalar: sonuç yok"
+ },
+ {
+  "name": "TabFitError",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Uyan parçalar: alınamadı"
+ },
+ {
+  "name": "TabFitList",
+  "w": 1280,
+  "h": 1000,
+  "title": "Tablet: Şaseye uyan parçalar"
+ },
+ {
+  "name": "TabFitLoading",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Uyan parçalar: aranıyor"
+ },
+ {
+  "name": "TabFitment",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Parça uydu mu? kartı (uyumluluk öğrenme)"
+ },
+ {
+  "name": "TabFitSearch",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Uyan parçalar: arama sonucu"
+ },
+ {
+  "name": "TabFitStock",
+  "w": 1280,
+  "h": 1000,
+  "title": "Tablet: Uyan parçalar: raftaki stok"
+ },
+ {
+  "name": "TabForbidden",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: İzin yok (usta)"
+ },
+ {
+  "name": "TabGallery",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Fotoğraflar (galeri)"
+ },
+ {
+  "name": "TabHome",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Ana ekran"
+ },
+ {
+  "name": "TabHomeOffline",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Ana ekran çevrimdışı"
+ },
+ {
+  "name": "TabItemEdit",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Kalem düzenle / sil"
+ },
+ {
+  "name": "TabJobNotFound",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: İş bulunamadı"
+ },
+ {
+  "name": "TabKm",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Detay: kilometre (son km ile)"
+ },
+ {
+  "name": "TabLicense",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Onay ve abonelik (salt okunur durumu)"
+ },
+ {
+  "name": "TabLoading",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Yükleniyor (iskelet)"
+ },
+ {
+  "name": "TabLoginLocked",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Giriş: yanlış PIN ve kilitli hesap"
+ },
+ {
+  "name": "TabLoginPin",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Giriş: PIN"
+ },
+ {
+  "name": "TabLoginUser",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Giriş: kim kullanıyor"
+ },
+ {
+  "name": "TabMoreMenu",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Daha fazla menüsü"
+ },
+ {
+  "name": "TabNewShop",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Yeni dükkan ekle"
+ },
+ {
+  "name": "TabNotify",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Müşteriye haber ver (WhatsApp / SMS)"
+ },
+ {
+  "name": "TabObdClear",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: OBD: kodları sil (onay)"
+ },
+ {
+  "name": "TabObdCodes",
+  "w": 1280,
+  "h": 864,
+  "title": "Tablet: OBD: arıza kodları"
+ },
+ {
+  "name": "TabObdConnect",
+  "w": 1280,
+  "h": 844,
+  "title": "Tablet: OBD: bağlan"
+ },
+ {
+  "name": "TabObdHistory",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: OBD: arıza geçmişi"
+ },
+ {
+  "name": "TabObdInfo",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: OBD: kodu araştır"
+ },
+ {
+  "name": "TabOffline",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Bağlantı yok (bekleyen kayıt sayısı)"
+ },
+ {
+  "name": "TabOrdersBoard",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: İş emirleri (liste / pano, dönem ve durum süzgeçleri)"
+ },
+ {
+  "name": "TabOrdersEmpty",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: İş emirleri: hiç iş yok"
+ },
+ {
+  "name": "TabOrdersFilters",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: İş emirleri süzgeçleri (Teklifler, Teslim yaklaşan, Arşiv)"
+ },
+ {
+  "name": "TabOwnerChange",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Sahip değiştir"
+ },
+ {
+  "name": "TabPartsCatalog",
+  "w": 1280,
+  "h": 844,
+  "title": "Tablet: Parça kodu ve muadiller"
+ },
+ {
+  "name": "TabPartsEmpty",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Parçalarım: sonuç yok"
+ },
+ {
+  "name": "TabPartsError",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Parçalarım: yüklenemedi / çevrimdışı"
+ },
+ {
+  "name": "TabPartsList",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Parçalarım listesi"
+ },
+ {
+  "name": "TabPartsLoading",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Parçalarım: yükleniyor"
+ },
+ {
+  "name": "TabPartsLow",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Parçalarım: azalanlar ve stokta yok süzgeci"
+ },
+ {
+  "name": "TabPartsNew",
+  "w": 1280,
+  "h": 844,
+  "title": "Tablet: Yeni parça / parçayı düzenle"
+ },
+ {
+  "name": "TabPartsSearch",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Parçalarım: arama sonucu (kod, ad)"
+ },
+ {
+  "name": "TabPartsStock",
+  "w": 1280,
+  "h": 844,
+  "title": "Tablet: Parça detayı ve stok girişi (rafa ekle / çıkar)"
+ },
+ {
+  "name": "TabPay",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Ödeme al (Parayı aldım)"
+ },
+ {
+  "name": "TabPayDone",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Ödeme sonucu ve teslim sorusu (Bitti)"
+ },
+ {
+  "name": "TabPayEdit",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Ödeme düzelt (sahip)"
+ },
+ {
+  "name": "TabPhotoTake",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Fotoğraf çek / ekle"
+ },
+ {
+  "name": "TabPhotoView",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Fotoğraf görüntüle"
+ },
+ {
+  "name": "TabPinChange",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: PIN değiştir"
+ },
+ {
+  "name": "TabPlateChange",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Plaka değişti"
+ },
+ {
+  "name": "TabPlateScan",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Plakayı çek (Bu plaka doğru mu?)"
+ },
+ {
+  "name": "TabQuote",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Teklif (taslak) ve onaylanınca işe başla"
+ },
+ {
+  "name": "TabReceipt",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Servis fişi"
+ },
+ {
+  "name": "TabReportPrint",
+  "w": 1280,
+  "h": 952,
+  "title": "Tablet: Rapor yazdır / dışa aktar (Excel CSV)"
+ },
+ {
+  "name": "TabReports",
+  "w": 1280,
+  "h": 1528,
+  "title": "Tablet: Raporlar (kasa, borç, sipariş, işlerden kalan)"
+ },
+ {
+  "name": "TabReturn",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: İade (teslimden sonra, yalnız dükkan sahibi)"
+ },
+ {
+  "name": "TabRuhsatRead",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Ruhsat: okunanlar"
+ },
+ {
+  "name": "TabRuhsatScan",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Ruhsatı çek"
+ },
+ {
+  "name": "TabSearch",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Ara (plaka, şase, isim, telefon)"
+ },
+ {
+  "name": "TabSearchEmpty",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Arama: sonuç yok"
+ },
+ {
+  "name": "TabServiceReminder",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Sonraki bakım (hatırlatma) kartı"
+ },
+ {
+  "name": "TabSettingsBackup",
+  "w": 1280,
+  "h": 1036,
+  "title": "Tablet: Ayarlar: yedek (şifre, uyarı)"
+ },
+ {
+  "name": "TabSettings",
+  "w": 1280,
+  "h": 1912,
+  "title": "Tablet: Ayarlar (PIN, fiş bilgileri, sunucu, şase sorgusu)"
+ },
+ {
+  "name": "TabSettingsUsers",
+  "w": 1280,
+  "h": 900,
+  "title": "Tablet: Ayarlar: kullanıcılar"
+ },
+ {
+  "name": "TabSetupOwner",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: İlk kurulum: dükkan sahibi hesabı"
+ },
+ {
+  "name": "TabShops",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Dükkanlar (hangi dükkan)"
+ },
+ {
+  "name": "TabShopStatus",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Durum (sunucu, merkez, hata raporu)"
+ },
+ {
+  "name": "TabStatement",
+  "w": 1280,
+  "h": 824,
+  "title": "Tablet: Hesap özeti (müşteri ekstresi) yazdır"
+ },
+ {
+  "name": "TabStockLedger",
+  "w": 1280,
+  "h": 840,
+  "title": "Tablet: Stok defteri (tüm parça hareketleri)"
+ },
+ {
+  "name": "TabSupplierForm",
+  "w": 1280,
+  "h": 836,
+  "title": "Tablet: Tedarikçi: yeni / düzenle / sil"
+ },
+ {
+  "name": "TabSupplierOrder",
+  "w": 1280,
+  "h": 924,
+  "title": "Tablet: Tedarikçiye göre sipariş listesi"
+ },
+ {
+  "name": "TabSuppliers",
+  "w": 1280,
+  "h": 836,
+  "title": "Tablet: Tedarikçiler (liste)"
+ },
+ {
+  "name": "TabUnsent",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Gönderilemeyenler"
+ },
+ {
+  "name": "TabUserForm",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Yeni usta / kullanıcı ekle ve düzenle"
+ },
+ {
+  "name": "TabUserMenu",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Kullanıcı menüsü ve çıkış (gönderilemeyen uyarısı)"
+ },
+ {
+  "name": "TabVehDetail",
+  "w": 1280,
+  "h": 1880,
+  "title": "Tablet: Araç detayı"
+ },
+ {
+  "name": "TabVehDue",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Bakımı yaklaşanlar"
+ },
+ {
+  "name": "TabVehEmpty",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Araçlar: liste boş / sonuç yok"
+ },
+ {
+  "name": "TabVehHistory",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Geçmiş işler (araç)"
+ },
+ {
+  "name": "TabVehList",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Araç listesi"
+ },
+ {
+  "name": "TabVehNew",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Yeni araç (şase / plaka / ruhsat, elle)"
+ },
+ {
+  "name": "TabVehOwners",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Araç sahip geçmişi (yalnız dükkan sahibi)"
+ },
+ {
+  "name": "TabVehUnreg",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Araç kayıtlı değil (yeni araç + müşteri)"
+ },
+ {
+  "name": "TabVersion",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Sürüm uyumsuzluğu (uygulama / sunucu eski)"
+ },
+ {
+  "name": "TabVinConflict",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Şase zaten kayıtlı (409)"
+ },
+ {
+  "name": "TabVinScan",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Şase çek"
+ },
+ {
+  "name": "TabWoDetail",
+  "w": 1280,
+  "h": 1500,
+  "title": "Tablet: İş emri detayı"
+ },
+ {
+  "name": "TabWoDetails",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Detay ekle (km, yer, not, dışarı ödeme)"
+ },
+ {
+  "name": "TabWoNew",
+  "w": 1280,
+  "h": 800,
+  "title": "Tablet: Yeni iş emri / şikayet"
+ },
+ {
+  "name": "Vehicle",
+  "w": 1440,
+  "h": 1596,
+  "title": "Araç detayı"
+ },
+ {
+  "name": "VehicleParts",
+  "w": 1440,
+  "h": 1357,
+  "title": "Şaseye uyan parçalar"
+ },
+ {
+  "name": "VehiclePartsEmpty",
+  "w": 1440,
+  "h": 900,
+  "title": "Şaseye uyan parçalar: sonuç yok"
+ },
+ {
+  "name": "VehiclePartsFail",
+  "w": 1440,
+  "h": 900,
+  "title": "Şaseye uyan parçalar: alınamadı"
+ },
+ {
+  "name": "VehiclePartsLoading",
+  "w": 1440,
+  "h": 900,
+  "title": "Şaseye uyan parçalar: aranıyor"
+ },
+ {
+  "name": "VehiclePartsSearch",
+  "w": 1440,
+  "h": 924,
+  "title": "Şaseye uyan parçalar: arama sonucu"
+ },
+ {
+  "name": "Vehicles",
+  "w": 1440,
+  "h": 924,
+  "title": "Araçlar (liste)"
+ },
+ {
+  "name": "WorkOrder",
+  "w": 1440,
+  "h": 1762,
+  "title": "İş emri detayı"
+ }
+]

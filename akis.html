@@ -1,0 +1,54 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DükkanPro — Bir iş nasıl ilerler?</title><meta name="description" content="Araç dükkâna girdiğinden teslimine kadar bir işin bütün yolu.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css"></head><body>
+<header class="top"><div class="bar"><a class="logo" href="./">DÜKKAN<b>PRO</b></a><nav><a href="./">Özellikler</a><a class="on" href="akis.html">Bir iş nasıl ilerler?</a></nav></div></header>
+<main class="wrap"><div class="flowhead"><h1>Bir iş baştan sona nasıl ilerler?</h1>
+<div class="hint">Soldan sağa oku. Bir kutuya tıkla: ne olur, kim yapar, nelere dikkat. Tuvali sürükleyerek kaydır, <b>+ / −</b> ile yakınlaştır.</div>
+<div class="legend" id="legend"></div></div>
+<div class="canvas" id="cv"><div class="stage" id="st"></div></div>
+<footer>📱 telefon · 🖥️ masaüstü/tablet</footer></main>
+<div class="lb" id="lb"><img id="lbi" alt=""></div>
+<aside class="panel" id="pn"><button class="x" id="px" aria-label="Kapat">×</button><div id="pc"></div></aside>
+<script src="data.js"></script>
+<script src="boardmap.js"></script>
+<script>
+const CW=300,RH=420,PADX=40,PADY=70,NW=250,NH=370;
+const st=document.getElementById("st"),cv=document.getElementById("cv"),pn=document.getElementById("pn");
+document.getElementById("legend").innerHTML=Object.values(KINDS).map(([l,c])=>`<span style="--c:${c}">${l}</span>`).join("");
+const maxc=Math.max(...NODES.map(n=>n.c)),maxr=Math.max(...NODES.map(n=>n.r));
+const W=PADX*2+(maxc+1)*CW,H=PADY+(maxr+1)*RH+40;
+st.style.width=W+"px";st.style.height=H+"px";
+const pos=n=>({x:PADX+n.c*CW,y:PADY+n.r*RH});
+let h=STAGES.map((s,i)=>`<div class="col-h" style="left:${PADX+i*CW}px;top:24px">${s}</div>`).join("");
+h+=NODES.map(n=>{const p=pos(n);return`<div class="node" id="n-${n.id}" data-id="${n.id}" style="left:${p.x}px;top:${p.y}px;--c:${KINDS[n.k][1]};min-height:${NH}px"><span class="dev">${n.dev}</span><b>${n.t}</b><small>${n.s}</small>${th(n)}</div>`}).join("");
+st.innerHTML=h;
+function th(n){const s=(SHOTS[n.id]||[])[0]||(BOARDS[n.id]||[])[0];const c=(BOARDS[n.id]||[]).length;return s?`<img loading="lazy" src="shots/${s[0]}.png" alt="${s[1]}">`+(c?`<span class="cnt">${c} ekran</span>`:""):""}
+const by=Object.fromEntries(NODES.map(n=>[n.id,n]));
+let svg=`<svg width="${W}" height="${H}"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#98A2B8"/></marker></defs>`;
+NODES.forEach(a=>a.to.forEach(t=>{const b=by[t],pa=pos(a),pb=pos(b);
+ let d;
+ if(b.c>a.c){const x1=pa.x+NW,y1=pa.y+NH/2,x2=pb.x,y2=pb.y+NH/2,m=(x2-x1)/2;d=`M${x1} ${y1}C${x1+m} ${y1} ${x2-m} ${y2} ${x2} ${y2}`}
+ else{const up=pb.y<pa.y,x1=pa.x+NW/2,y1=up?pa.y:pa.y+NH,x2=pb.x+NW/2,y2=up?pb.y+NH:pb.y,m=(y2-y1)/2;d=`M${x1} ${y1}C${x1} ${y1+m} ${x2} ${y2-m} ${x2} ${y2}`}
+ const dash=a.k==="side"||b.k==="side"?'stroke-dasharray="6 5"':"";
+ svg+=`<path d="${d}" fill="none" stroke="#98A2B8" stroke-width="2" ${dash} marker-end="url(#ar)" opacity=".85"/>`}));
+st.insertAdjacentHTML("afterbegin",svg+"</svg>");
+// panel
+function show(id){const n=by[id];document.querySelectorAll(".node.sel").forEach(e=>e.classList.remove("sel"));document.getElementById("n-"+id).classList.add("sel");
+ const next=n.to.map(t=>`<a href="#" data-go="${t}">${by[t].t}</a>`).join(" · ")||"—";
+ document.getElementById("pc").innerHTML=`<span class="tag" style="background:${KINDS[n.k][1]};color:#fff">${KINDS[n.k][0]}</span><h3>${n.dev} ${n.t}</h3><p>${n.d}</p>${(SHOTS[n.id]||[]).map(s=>`<figure class="shot"><img src="shots/${s[0]}.png" alt="${s[1]}" data-big="shots/${s[0]}.png"><figcaption>${s[1]}</figcaption></figure>`).join("")}${(BOARDS[n.id]||[]).length?`<h5>Bu adımın bütün ekranları (${BOARDS[n.id].length})</h5><div class="mini">${BOARDS[n.id].map(s=>`<figure><img loading="lazy" src="shots/${s[0]}.png" alt="${s[1]}" data-big="shots/${s[0]}.png"><figcaption>${s[1]}</figcaption></figure>`).join("")}</div>`:""}<h5>Kim yapar</h5><p>${n.w}</p>${n.b.length?`<h5>Bilmen gerekenler</h5><ul>${n.b.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}<h5>Sonra</h5><p>${next}</p>`;pn.classList.add("open")}
+st.onclick=e=>{const el=e.target.closest(".node");if(el)show(el.dataset.id)};
+pn.onclick=e=>{const bi=e.target.dataset.big;if(bi){lbi.src=bi;lb.classList.add("on");return}const g=e.target.dataset.go;if(g){e.preventDefault();show(g);document.getElementById("n-"+g).scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})}};
+document.getElementById("px").onclick=()=>{pn.classList.remove("open");document.querySelectorAll(".node.sel").forEach(e=>e.classList.remove("sel"))};
+lb.onclick=()=>lb.classList.remove("on");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("px").click()});
+// pan
+let dn=0,sx,sy,sl,sT;cv.onpointerdown=e=>{if(e.target.closest(".node"))return;dn=1;sx=e.clientX;sy=e.clientY;sl=cv.scrollLeft;sT=cv.scrollTop;cv.classList.add("drag")};
+addEventListener("pointermove",e=>{if(dn){cv.scrollLeft=sl-(e.clientX-sx);cv.scrollTop=sT-(e.clientY-sy)}});addEventListener("pointerup",()=>{dn=0;cv.classList.remove("drag")});
+// zoom
+let z=1;function setZ(v){z=Math.max(.3,Math.min(1.4,v));st.style.transform=`scale(${z})`;st.style.marginRight=(W*z-W)+"px";st.style.marginBottom=(H*z-H)+"px"}
+const zb=document.createElement("div");zb.style.cssText="position:absolute;right:14px;bottom:14px;display:flex;gap:6px;z-index:5";
+zb.innerHTML='<button class="chip" id="zo">−</button><button class="chip" id="zi">+</button>';document.querySelector("main").appendChild(zb);
+zb.style.position="fixed";zo.onclick=()=>setZ(z-.1);zi.onclick=()=>setZ(z+.1);
+setZ(+new URLSearchParams(location.search).get("z")||(innerWidth<700?.5:.7));
+</script></body></html>
