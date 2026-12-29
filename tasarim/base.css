@@ -1,0 +1,19 @@
+@font-face{font-family:'Barlow Condensed';font-weight:700;src:url(fonts/BarlowCondensed-Bold.ttf)}
+/* ortak taban: sıfırlama, plaka, bildirim, oynatıcı noktası. Görünüm her yönün kendi CSS'inde. */
+*{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;color-scheme:light}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;text-align:inherit}
+input,textarea{outline:0}ul{list-style:none}a{color:inherit;text-decoration:none}.ic{flex:none;display:block}
+:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#app{height:100%;width:100%;position:relative;overflow:hidden}
+.plate{display:inline-flex;align-items:stretch;height:26px;border:1.5px solid #101828;border-radius:5px;background:#fff;color:#101828;overflow:hidden;white-space:nowrap;flex:none;vertical-align:middle}
+.plate i{background:#1D4ED8;color:#fff;font:700 8px/1 Inter,sans-serif;display:flex;align-items:flex-end;padding:0 3px 3px;font-style:normal}
+.plate b{font:700 15px/1 "Barlow Condensed","Roboto Condensed","Arial Narrow",Inter,sans-serif;letter-spacing:.6px;padding:0 7px;display:flex;align-items:center}
+.plate.lg{height:36px;border-width:2px;border-radius:7px}.plate.lg b{font-size:22px;padding:0 10px}.plate.lg i{font-size:10px;padding:0 4px 4px}
+.plate.sm{height:21px;border-width:1px;border-radius:4px}.plate.sm b{font-size:13px;padding:0 5px;letter-spacing:.3px}.plate.sm i{font-size:7px;padding:0 2px 2px}
+#dp-toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#101828;color:#fff;border-radius:12px;padding:4px 6px 4px 16px;min-height:48px;display:flex;align-items:center;gap:10px;z-index:90;transition:.18s;font-weight:600;max-width:calc(100% - 24px);width:max-content}
+#dp-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#dp-toast button{min-height:44px;padding:0 14px;color:#9CC2FF;font-weight:700;white-space:nowrap}
+#dp-dot{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#E11D4855;border:2px solid #E11D48;z-index:99;pointer-events:none;opacity:0;transition:left .3s,top .3s,transform .12s}
+#dp-dot.on{opacity:1}#dp-dot.hit{transform:scale(.7)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

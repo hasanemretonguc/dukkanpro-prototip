@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>DükkanPro yeniden tasarım</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1420);--ink:light-dark(#101828,#eef1f7);--soft:light-dark(#475467,#aab4c5);--line:light-dark(#d5dae3,#2c3548);--stage:#1742B8;--stage2:#10328F;--hot:#FF7A1A;--bar:light-dark(#1742B8,#7FA2FF);--old:light-dark(#98A2B3,#6c788d);--fill:light-dark(#eef1f6,#1b2333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(22px,2vw,28px)}h2{font-size:clamp(26px,3vw,38px)}h3{font-size:20px}p{margin:0}
+button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.stage{background:var(--stage);color:#fff;padding:14px max(16px,1.6vw) 28px;min-height:min(100vh,900px)}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:2px}
+.seg{display:inline-flex;background:var(--stage2);border-radius:10px;padding:3px}.seg button{min-height:44px;padding:0 16px;border-radius:8px;font-weight:600;color:#fff}.seg button[aria-pressed=true]{background:#fff;color:#101828}
+.bar{display:flex;flex-wrap:wrap;gap:10px}
+.ctl{display:grid;gap:10px;background:var(--stage);padding:10px 0 12px;margin-bottom:8px;z-index:5}
+.list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:var(--stage2);border-radius:10px;padding:3px}
+button.t{display:flex;gap:8px;align-items:center;justify-content:center;min-height:44px;padding:4px 10px;border-radius:8px;font-weight:600;font-size:15px;line-height:1.2;color:#fff}button.t[aria-pressed=true]{background:#fff;color:#101828}button.t span{opacity:.75}
+.ln{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;font-size:15px}.s8{grid-template-columns:repeat(8,minmax(0,1fr))}
+.pick{width:100%;min-height:44px;margin-top:18px;border-radius:10px;font-weight:700;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff80;padding:4px 8px;line-height:1.2}.pick[aria-pressed=true]{background:#fff;color:#0c5c2e;box-shadow:none}
+.pt{width:100%;border-collapse:collapse;margin-top:24px}.pt th{text-align:left;font-size:15px;padding:8px 10px 8px 0}.pt thead th{color:var(--soft);font-weight:600}.pt td{padding:4px 8px 4px 0}.pt tr{border-bottom:1px solid var(--line)}.pt button{width:100%;min-height:44px;text-align:left;font-weight:700;padding:0 10px;border-radius:8px;color:var(--bar)}.pt button.bos{color:var(--soft);font-weight:500}.pt button:hover{background:var(--fill)}
+.gon{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}.gon a.btn{display:inline-flex;align-items:center;text-decoration:none}.band .btn{box-shadow:inset 0 0 0 1.5px var(--line)}.band .btn.hot{box-shadow:none}.ad{width:min(100%,320px);min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:0 10px;font:inherit;color:inherit}.fl{display:block;font-weight:600;margin:18px 0 6px}
+.run{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}.what{flex:1 1 340px;font-size:15px;line-height:1.4}
+.act{display:flex;gap:8px;flex-wrap:wrap}.btn{min-height:44px;border-radius:10px;font-weight:700;padding:0 16px;background:#fff;color:#101828}.btn.hot{background:var(--hot);color:#1c0d00}.btn.ghost{background:none;box-shadow:inset 0 0 0 1.5px #ffffff80;color:#fff}
+.btn.ghost[aria-pressed=true]{background:#fff;color:#101828;box-shadow:none}
+.lnk{display:inline-flex;gap:10px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}.lnk input{appearance:none;width:44px;height:26px;border-radius:13px;background:var(--stage2);box-shadow:inset 0 0 0 1.5px #ffffff80;margin:0;position:relative;cursor:pointer}.lnk input::after{content:"";position:absolute;left:4px;top:4px;width:18px;height:18px;border-radius:50%;background:#fff}.lnk input:checked{background:var(--hot);box-shadow:none}.lnk input:checked::after{left:22px;background:#1c0d00}
+.note{font-size:13px;opacity:.85;margin-top:14px}
+.frames{display:grid;gap:20px;justify-content:center;align-items:start}
+.fr{width:100%}.fr header{display:flex;gap:8px;align-items:center;min-height:44px;margin-bottom:8px}.fr select{min-height:44px;border-radius:8px;border:0;background:#fff;color:#101828;font-weight:700;padding:0 10px;flex:1;max-width:320px}
+.fr .ico{min-width:44px;min-height:44px;border-radius:8px;background:var(--stage2);color:#fff;font-weight:600;padding:0 12px;font-size:14px}
+.dev{position:relative;background:#0b1020;border-radius:var(--r);padding:var(--b);box-shadow:0 14px 0 -4px #0b256e}.scr{overflow:clip;border-radius:calc(var(--r) - var(--b));background:#fff;position:relative}.scr iframe[hidden]{display:none!important}.scr iframe{border:0;display:block;transform-origin:0 0;background:#fff}
+.dev:fullscreen{padding:0;border-radius:0;display:grid;place-content:center;background:#0b1020}
+.cnt{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:16px;font-size:14px;min-height:46px;align-content:start}.cnt b{font-size:20px;font-family:"Inter Tight"}.cnt.fol{opacity:.85}.cnt .ok{background:#fff;color:#0c5c2e;border-radius:6px;padding:2px 10px;font-weight:700}.cnt .no{background:#fff;color:#a11313;border-radius:6px;padding:2px 10px;font-weight:700}
+.band{padding:clamp(36px,5vw,72px) max(16px,5vw)}.in{max-width:1240px;margin:auto}.lead{color:var(--soft);max-width:66ch;margin-top:10px}
+.chart{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 48px;margin-top:28px}.chart h3{margin-bottom:10px;font-size:17px}
+.row{display:grid;grid-template-columns:104px minmax(0,1fr) 122px;gap:10px;align-items:center;font-size:14px;min-height:26px}.row i{display:flex;height:16px;gap:2px}.row u{display:block;background:var(--bar);height:100%;border-radius:2px}.row u.w{opacity:.38}.row.old u{background:var(--old)}.row span:last-child{color:var(--soft);white-space:nowrap}
+.key{display:flex;gap:20px;font-size:14px;color:var(--soft);margin-top:18px;flex-wrap:wrap}.key b{display:inline-block;width:14px;height:12px;background:var(--bar);margin-right:6px;border-radius:2px}.key b.w{opacity:.38}
+.dirs{border-top:2px solid var(--ink);margin-top:28px}.dir{display:grid;grid-template-columns:220px minmax(0,1.2fr) minmax(0,1fr) 150px;gap:12px 32px;padding:22px 0;border-bottom:1px solid var(--line)}.dir dl{margin:0}.dir dt{font-weight:700;font-size:14px}.dir dd{margin:0 0 8px;color:var(--soft);font-size:15px}.dir .sc{font:700 34px/1 "Inter Tight"}.dir .sc small{display:block;font:500 13px/1.4 Inter;color:var(--soft);margin-top:4px}.rec{display:inline-block;background:var(--hot);color:#1c0d00;font:700 13px Inter;border-radius:5px;padding:3px 8px;margin-top:8px}
+.open{min-height:44px;font-weight:700;color:var(--bar);padding:0;text-align:left}
+textarea{width:100%;min-height:76px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px;font-size:16px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 40px;margin-top:28px}.res p{color:var(--soft);font-size:15px;margin-top:6px}.res a{color:var(--bar)}
+.alt{background:var(--fill)}footer{font-size:14px;color:var(--soft);padding:20px max(16px,5vw) 40px}
+@media(min-width:1001px){.ctl{position:sticky;top:0}}
+@media(max-width:1000px){#tl button.t em{display:none}.s8{display:flex;overflow-x:auto}.s8 button.t{flex:none}.dir{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ln{grid-template-columns:minmax(0,1fr);gap:4px}.pt th,.pt button{font-size:14px;padding-left:0;padding-right:4px}.act{display:grid;grid-template-columns:1fr 1fr;width:100%}.act .hot{grid-column:1/-1}.btn{padding:0 8px;font-size:14px}}
+em{font-style:normal}
+</style></head><body>
+<section class="stage"><div class="top"><h1>DükkanPro: yeni tasarımı seç</h1><div class="bar"><div class="seg" id="devs" role="group" aria-label="Cihaz"></div><div class="seg" id="modes" role="group" aria-label="Görünüm"></div></div></div>
+<div class="ctl"><div class="ln"><b>Ekran</b><div class="list s8" id="sl" role="group" aria-label="Ekran"></div></div><div class="ln"><b>Görev</b><div class="list" id="tl" role="group" aria-label="Görev"></div></div>
+<div class="run"><p class="what" id="what"></p><label class="lnk" id="lnkl"><input type="checkbox" role="switch" id="lnk">Birlikte gezsin</label><div class="act"><button class="btn hot" id="watch">Kendisi yapsın, izle</button><button class="btn" id="try">Baştan, ben yapacağım</button><button class="btn ghost" id="free">Serbest gez</button></div></div></div>
+<div class="frames" id="frames"></div><p class="note" id="lnote"></p></section>
+<section class="band" id="secim"><div class="in"><h2>Seçimlerin</h2><p class="lead">Yukarıda bir ekran aç, beğendiğin tasarımın altındaki “Bunu seç”e bas. Her ekran ve her cihaz için ayrı seçebilirsin; hepsini doldurman gerekmez. Bir kutuya basınca o ekran yukarıda açılır.</p><table class="pt" id="pt"></table>
+<label class="fl" for="ad">Adın</label><input class="ad" id="ad" autocomplete="name"><label class="fl" for="note">Notun</label><textarea id="note" placeholder="Örnek: Sohbet iyi ama masaüstü Defter gibi olsun"></textarea>
+<div class="gon"><a class="btn hot" id="wa" target="_blank" rel="noopener">WhatsApp’tan gönder</a><button class="btn" id="copy">Kopyala</button><button class="btn" id="sil">Seçimleri temizle</button></div><p class="lead" style="font-size:14px">Seçimlerin yalnız bu tarayıcıda durur, göndermeden kimseye ulaşmaz.</p></div></section>
+<section class="band alt"><div class="in"><h2 id="find"></h2><p class="lead" id="findp"></p><div class="chart" id="chart"></div><div class="key"><span><b></b>dokunma</span><span><b class="w"></b>yazılan karakter</span><span>Sağdaki sayılar: dokunma + yazı · ekran</span></div></div></section>
+<section class="band"><div class="in"><h2>Tasarımlar ne yapıyor, nerede zayıf</h2><div class="dirs" id="dirs"></div></div></section>
+
+<footer>DükkanPro · Aralık 2026 · Ekranlardaki bütün kayıtlar uydurma. Dokunma sayıları, aynı görevler her tasarımda otomatik oynatılarak ölçüldü.</footer>
+<script src="veri.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const DEV={phone:['Telefon',390,844,30,9],tablet:['Tablet',1280,800,22,12],desktop:['Masaüstü',1440,900,12,6]},MODE={one:'Tek',two:'Yan yana',all:'Hepsi'},V=VERI.yonler,T=VERI.gorevler,ids=Object.keys(V);
+const st={dev:'phone',mode:innerWidth<760?'one':'two',task:'T1',a:'v0',b:VERI.oneri||'v1',free:false,link:true,scr:'ana',sec:{}};try{Object.assign(st,JSON.parse(localStorage.dp64||'{}'))}catch{}
+if(!V[st.a])st.a='v0';if(!V[st.b])st.b='v1';
+/* ekranlar: ortak dildeki yer; gezdikçe hangi ekranda olunduğu da buradan anlaşılır */
+const E={ana:['Açılış',{s:'ana'}],kabul:['Yeni araç',{s:'kabul',d:{}}],is:['İş',{s:'is',job:232}],kalem:['Parça ekle',{s:'kalem',job:232}],para:['Para alma',{s:'para',job:233}],raf:['Raf',{s:'parca'}],musteri:['Müşteri',{s:'musteri',c:3}],kasa:['Kasa',{s:'kasa'}]};
+const EV={elle:'kalem',duzelt:'is',durum:'is',bilgi:'is',borc:'musteri',veresiye:'musteri',musteriler:'musteri',arac:'musteri',araclar:'musteri',parca:'raf',parcaduz:'raf',yeniparca:'raf',gider:'kasa'},scrOf=x=>E[x]?x:EV[x]||'ana';if(!E[st.scr])st.scr='ana';st.sec||={};
+const sec=(d,e)=>{const v=st.sec[d+'.'+e];return V[v]?v:null};
+let live={};const save=()=>{try{localStorage.dp64=JSON.stringify(st)}catch{}};
+const seg=(el,o,k)=>{el.innerHTML=Object.entries(o).map(([i,n])=>`<button data-v="${i}" aria-pressed="${st[k]===i}">${Array.isArray(n)?n[0]:n}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.v;draw()}};
+const has=v=>v!=='v0'||Object.values(VERI.olcum.v0?.[st.dev]||{}).some(x=>x.ok);
+const shown=()=>st.mode==='one'?[st.b]:st.mode==='two'?[st.a,st.b]:ids.filter(has);
+function draw(){save();seg($('devs'),DEV,'dev');seg($('modes'),MODE,'mode');tasks();const list=shown(),[,w,h,r,b]=DEV[st.dev],box=$('frames'),W=box.clientWidth,phone=st.dev==='phone';
+ const cols=phone?(st.mode==='all'?Math.max(1,Math.min(list.length,Math.floor(W/160))):W<620?1:list.length):W<760?1:st.mode==='all'?(W>1900?3:2):list.length;
+ const max=(W-(cols-1)*20)/cols,scale=Math.min(1,(max-2*b)/w,st.mode==='all'?9:Math.max(560,innerHeight-300)/h);
+ box.style.gridTemplateColumns=`repeat(${cols},${Math.round(w*scale+2*b)}px)`;live={};const L=$('lnkl');L.hidden=st.mode==='one';$('lnk').checked=st.link;$('lnote').textContent=(linked()?'Birinde nereye girersen diğerleri de kendi tasarımındaki aynı yere gider; kayıtlar ortak. ':'')+'Bütün kayıtlar uydurma.';
+ box.innerHTML=list.map((v,i)=>{const id=st.mode+i;live[id]={v};return `<article class="fr" style="--r:${r}px;--b:${b}px"><header>${st.mode==='all'?`<strong style="flex:1">${esc(V[v].ad)}</strong>`:`<select data-s="${i}" id="sel${i}" aria-label="Yön">${ids.map(x=>`<option value="${x}"${x===v?' selected':''}>${esc(V[x].ad)}</option>`).join('')}</select>`}<button class="ico" data-full="${id}">Büyüt</button></header><div class="dev" id="d-${id}"><div class="scr" style="width:${w*scale}px;height:${h*scale}px">${has(v)?'':'<p style="position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:#101828;font-weight:600">Bugünkü uygulamanın bu cihazdaki kopyası hazırlanıyor.</p>'}<iframe ${has(v)?'':'hidden '}title="${esc(V[v].ad)}, ${DEV[st.dev][0]}" src="${v}.html#d=${st.dev}&id=${id}" style="width:${w}px;height:${h}px;transform:scale(${scale})"></iframe></div></div><button class="pick" data-pick="${v}" aria-pressed="false"></button><div class="cnt" id="c-${id}" aria-live="polite"></div></article>`}).join('');
+ Object.keys(live).forEach(cnt);screens();picks();charts()}
+function screens(){$('sl').innerHTML=Object.entries(E).map(([k,x])=>`<button class="t" data-e="${k}" aria-pressed="${st.scr===k}">${x[0]}${sec(st.dev,k)?' ✓':''}</button>`).join('');document.querySelectorAll('[data-pick]').forEach(b=>{const on=sec(st.dev,st.scr)===b.dataset.pick;b.setAttribute('aria-pressed',on);b.textContent=on?`${E[st.scr][0]}: seçildi`:`${E[st.scr][0]} için bunu seç`})}
+function picks(){$('pt').innerHTML=`<thead><tr><th>Ekran</th>${Object.values(DEV).map(d=>`<th>${d[0]}</th>`).join('')}</tr></thead><tbody>${Object.entries(E).map(([e,x])=>`<tr><th>${x[0]}</th>${Object.keys(DEV).map(d=>{const v=sec(d,e);return `<td><button data-d="${d}" data-e="${e}" class="${v?'':'bos'}">${v?esc(V[v].ad):'Seç'}</button></td>`}).join('')}</tr>`).join('')}</tbody>`;$('wa').href='https://wa.me/?text='+encodeURIComponent(metin())}
+function metin(){const o=['DükkanPro tasarım seçimim'+($('ad').value.trim()?` (${$('ad').value.trim()})`:'')];for(const[d,x]of Object.entries(DEV)){const l=Object.entries(E).filter(([e])=>sec(d,e)).map(([e,y])=>`- ${y[0]}: ${V[sec(d,e)].ad}`);if(l.length)o.push('',x[0],...l)}if(o.length===1)o.push('','Henüz ekran seçmedim.');if($('note').value.trim())o.push('','Not: '+$('note').value.trim());return o.join('\n')}
+/* bütün çerçeveleri aynı ekrana götürür */
+function openScr(e){st.scr=e;st.free=true;save();tasks();screens();lider=null;at={at:E[e][1],snap:at?.snap};send({cmd:'stop'});send({cmd:'sync',force:1,...at});Object.keys(live).forEach(i=>{live[i].fol=true;live[i].ok=true;live[i].err='';cnt(i)})}
+function tasks(){$('tl').innerHTML=Object.entries(T).map(([k,t])=>`<button class="t" data-t="${k}" title="${esc(t.title)}" aria-pressed="${st.task===k&&!st.free}"><span>${k[1]}</span><em>${esc(t.title)}</em></button>`).join('');$('free').setAttribute('aria-pressed',st.free);$('what').textContent=st.free?'Serbest gezinti: istediğin yere dokun. Görev seçersen hedef burada yazar.':T[st.task].text}
+function cnt(id){const l=live[id];$('c-'+id).classList.toggle('fol',!!l.fol);if(l.fol){$('c-'+id).innerHTML=`<span>${l.ok===false?'Bu tasarımda ayrı ekranı yok, en yakını açık':lider?'Aynı yerde, seni izliyor':'Dokun, buradan devam et'}</span>`;return}const c=l.count||{taps:0,chars:0,screens:1,scroll:0},d=!st.free&&l.done?.[st.task],s=d||c;$('c-'+id).innerHTML=`<span><b>${s.taps}</b> dokunma</span><span><b>${s.chars}</b> yazı</span><span><b>${s.screens}</b> ekran</span><span><b>${(s.scroll||0).toFixed(1)}</b> kaydırma</span>${d?'<span class="ok">Görev bitti</span>':l.err?`<span class="no">${esc(l.err)}</span>`:''}`}
+const to=(i,m)=>document.querySelector('#d-'+i+' iframe')?.contentWindow.postMessage({dpc:1,...m},'*'),send=(m,not)=>Object.keys(live).forEach(i=>i!==not&&to(i,m));
+/* birlikte gezme: dokunulan çerçevenin yeri ve verisi diğerlerine gider; yön ya da cihaz değişince de yer korunur. Tek görünümde de aynı yer açılır */
+let at=null,lider=null;const linked=()=>st.link&&st.mode!=='one';
+const clear=()=>Object.keys(live).forEach(i=>{live[i].fol=false;live[i].done=null;live[i].err='';live[i].count=null;cnt(i)});
+addEventListener('message',e=>{const m=e.data;if(!m?.dp||!live[m.id])return;const l=live[m.id];
+ if(m.type==='ready'){to(m.id,{cmd:'link',on:linked()});if(at&&(linked()||st.mode==='one')){to(m.id,{cmd:'sync',force:1,...at});l.fol=true}cnt(m.id);return}
+ if(m.type==='lead'&&linked()){lider=m.id;send({cmd:'follow'},m.id);Object.keys(live).forEach(i=>{live[i].fol=i!==m.id;live[i].ok=true;cnt(i)})}
+ if(m.type==='sync'){const e=scrOf(m.at.s);if(e!==st.scr){st.scr=e;save();screens()}}
+ if(m.type==='sync'&&linked()){at={at:m.at,snap:m.snap,count:m.count,done:m.done};send({cmd:'sync',...at},m.id)}
+ if(m.type==='synced')l.ok=m.ok;
+ l.count=m.count;l.done=m.done;if(m.type==='played'&&m.error&&m.error!=='durduruldu')l.err='Bu görev burada oynatılamadı';cnt(m.id)});
+$('lnk').onchange=e=>{st.link=e.target.checked;at=null;draw()};
+const again=()=>{at=null;lider=null;st.scr='ana';screens();send({cmd:'stop'});send({cmd:'reset'});send({cmd:'link',on:linked()});clear()};
+$('tl').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;st.task=b.dataset.t;st.free=false;save();tasks();again()};
+$('watch').onclick=()=>{st.free=false;at=null;tasks();clear();send({cmd:'play',task:st.task,speed:1})};$('try').onclick=()=>{st.free=false;tasks();again()};$('free').onclick=()=>{st.free=true;tasks();again()};
+$('frames').onchange=e=>{const i=e.target.dataset.s;if(i===undefined)return;st[st.mode==='one'||i==='1'?'b':'a']=e.target.value;draw()};
+$('sl').onclick=e=>{const b=e.target.closest('[data-e]');if(b)openScr(b.dataset.e)};
+$('frames').onclick=e=>{const pk=e.target.dataset?.pick;if(pk){const k=st.dev+'.'+st.scr;if(st.sec[k]===pk)delete st.sec[k];else st.sec[k]=pk;save();screens();picks();return}const id=e.target.dataset?.full;if(id)$('d-'+id).requestFullscreen?.().catch(()=>{})};
+document.addEventListener('fullscreenchange',()=>{const el=document.fullscreenElement;document.querySelectorAll('.dev').forEach(d=>{const f=d.querySelector('iframe'),s=d.firstElementChild,[,w,h]=DEV[st.dev];if(d===el){d.dataset.k=JSON.stringify([s.style.cssText,f.style.transform]);const k=Math.min(innerWidth/w,innerHeight/h,st.dev==='phone'?1.15:9);s.style.width=w*k+'px';s.style.height=h*k+'px';f.style.transform=`scale(${k})`}else if(d.dataset.k){const[a,b]=JSON.parse(d.dataset.k);s.style.cssText=a;f.style.transform=b;delete d.dataset.k}})});
+function charts(){const M=v=>VERI.olcum[v]?.[st.dev]||{},eff=(v,t)=>{const c=M(v)[t]?.count;return c?c.taps+c.chars:0},sum=(v,k)=>Object.keys(T).reduce((a,t)=>a+(M(v)[t]?.count?.[k]||0),0);
+ const best=ids.filter(v=>v!=='v0').sort((a,b)=>sum(a,'taps')-sum(b,'taps'))[0],dn=DEV[st.dev][0].toLocaleLowerCase('tr');
+ if(best&&sum(best,'taps')&&!has('v0')){$('find').textContent=`En kısa yön ${V[best].ad}: altı görev ${sum(best,'taps')} dokunma`;$('findp').textContent='Bugünkü uygulamanın bu cihazdaki ölçümü henüz yok.'}else if(best&&sum(best,'taps')){const ek={phone:'Telefonda',tablet:'Tablette',desktop:'Masaüstünde'}[st.dev];$('find').textContent=`${ek} altı görev bugün ${sum('v0','taps')} dokunma; en kısa yönde ${sum(best,'taps')}`;$('findp').textContent=`En az dokunma: ${V[best].ad}. Ekran ve panel sayısı bugün ${sum('v0','screens')}, bu yönde ${sum(best,'screens')}. Grafik, yukarıda seçtiğin cihazı gösterir. Bugünkü sayılar, uygulamanın buradaki kopyasında ölçüldü; kamera plakayı okuyor, müşteri adı yazılmıyor. Gerçek uygulamada plaka ve ad elle yazılınca ilk görev 16 dokunma ve 34 karakter sürüyordu.`}
+ $('chart').innerHTML=Object.entries(T).map(([t,x])=>{const mx=Math.max(1,...ids.map(v=>eff(v,t)));return `<div><h3>${esc(x.title)}</h3>${ids.map(v=>{const c=M(v)[t]?.count;return `<div class="row${v==='v0'?' old':''}"><span>${esc(V[v].kisa)}</span><i>${c?`<u style="width:${c.taps/mx*100}%"></u><u class="w" style="width:${c.chars/mx*100}%"></u>`:''}</i><span>${c?`${c.taps} + ${c.chars} · ${c.screens} ekran`:'ölçülmedi'}</span></div>`}).join('')}</div>`}).join('')}
+$('dirs').innerHTML=ids.map(v=>{const x=V[v];return `<div class="dir"><div><h3>${esc(x.ad)}</h3>${VERI.oneri===v?'<span class="rec">Önerim</span>':''}</div><p>${esc(x.ozet)}</p><dl><dt>Güçlü</dt><dd>${esc(x.guclu)}</dd><dt>Zayıf</dt><dd>${esc(x.zayif)}</dd></dl><div>${VERI.musteri?'':`<div class="sc">${x.puan??'–'}<small>${x.puan?esc(x.puanNot||'kör inceleme'):v==='v0'?'incelenmedi':'inceleme bekliyor'}</small></div>`}<button class="open" data-open="${v}">Yukarıda aç</button></div></div>`}).join('');
+$('dirs').onclick=e=>{const v=e.target.dataset.open;if(!v)return;st.b=v;if(st.mode==='all')st.mode='two';draw();scrollTo({top:0,behavior:'smooth'})};
+if($('res'))$('res').innerHTML=VERI.arastirma.map(r=>`<div><h3>${esc(r.b)}</h3><p>${esc(r.m)}${r.k?` <a href="${esc(r.k)}">Kaynak</a>`:''}</p></div>`).join('');
+try{$('note').value=localStorage.dp64not||'';$('ad').value=localStorage.dp64ad||''}catch{}$('note').oninput=$('ad').oninput=()=>{try{localStorage.dp64not=$('note').value;localStorage.dp64ad=$('ad').value}catch{}picks()};
+$('pt').onclick=e=>{const b=e.target.closest('button');if(!b)return;at={at:E[b.dataset.e][1],snap:at?.snap};st.scr=b.dataset.e;st.free=true;if(st.dev!==b.dataset.d){st.dev=b.dataset.d;draw()}else openScr(b.dataset.e);scrollTo({top:0,behavior:'smooth'})};
+$('sil').onclick=()=>{if(!Object.keys(st.sec).length||confirm('Bütün seçimler silinsin mi?')){st.sec={};save();screens();picks()}};
+$('copy').onclick=async()=>{const m=metin();try{await navigator.clipboard.writeText(m);$('copy').textContent='Kopyalandı'}catch{const t=document.createElement('textarea');t.value=m;document.body.append(t);t.select();document.execCommand('copy');t.remove();$('copy').textContent='Kopyalandı'}setTimeout(()=>$('copy').textContent='Kopyala',2000)};
+let w0=innerWidth,rt;addEventListener('resize',()=>{if(document.fullscreenElement||innerWidth===w0)return;clearTimeout(rt);rt=setTimeout(()=>{w0=innerWidth;draw()},250)});
+draw();
+}</script></body></html>
